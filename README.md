@@ -1,2 +1,34 @@
 # SubZeroDev.Mcp
-Shared MCP tool contract, content bundle format and server packages for SubZeroDev products
+
+Shared MCP tool contract, content bundle format and server packages for SubZeroDev products.
+
+**Status:** repository skeleton. There is no contract or working code yet, and nothing is published.
+
+## Layout
+
+| Path | Holds |
+|---|---|
+| `ts/packages/contracts` | `@subzerodevelopment/mcp-contracts` |
+| `ts/packages/server` | `@subzerodevelopment/mcp-server` |
+| `scripts` | Repository checks |
+
+## Build and test
+
+Needs Node 22.18 or later.
+
+```sh
+npm ci
+npm run build
+npm run check:deps
+npm test
+```
+
+## Dependency rules
+
+`npm run check:deps` refuses a dependency or import that a package's rule does not allow, a package
+with no rule, and an MCP SDK dependency that is not pinned to one version. The rules are in
+[`scripts/check-dependencies.ts`](scripts/check-dependencies.ts).
+
+## Licence
+
+[MIT](LICENSE).

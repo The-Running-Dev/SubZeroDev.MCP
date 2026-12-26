@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  tests:
+    uses: The-Running-Dev/GitHub-ActionTemplates/.github/workflows/node-ci.yml@v1
+    permissions:
+      contents: read
+    with:
+      node-versions: '["22", "24"]'
+      scripts: build check:deps test
+      cache: npm

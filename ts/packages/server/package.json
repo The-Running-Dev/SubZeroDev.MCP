@@ -1,0 +1,21 @@
+{
+  "name": "@subzerodevelopment/mcp-server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Server adapter for the SubZeroDev MCP contract",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "@subzerodevelopment/mcp-contracts": "0.0.0"
+  }
+}
