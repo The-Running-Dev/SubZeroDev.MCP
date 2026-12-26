@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:subzerodev:mcp:v1:profile",
+  "title": "Schema profile",
+  "description": "The JSON Schema keywords a tool's input and output schemas may use.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "type": { "enum": ["object", "array", "string", "number", "integer", "boolean", "null"] },
+    "properties": {
+      "type": "object",
+      "propertyNames": { "not": { "const": "__proto__" } },
+      "additionalProperties": { "$ref": "#" }
+    },
+    "required": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "additionalProperties": { "const": false },
+    "items": { "$ref": "#" },
+    "enum": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/scalar" } },
+    "const": { "$ref": "#/$defs/scalar" },
+    "minimum": { "type": "number" },
+    "maximum": { "type": "number" },
+    "minLength": { "type": "integer", "minimum": 0 },
+    "maxLength": { "type": "integer", "minimum": 0 },
+    "minItems": { "type": "integer", "minimum": 0 },
+    "maxItems": { "type": "integer", "minimum": 0 },
+    "description": { "type": "string" },
+    "default": true
+  },
+  "$defs": {
+    "scalar": {
+      "anyOf": [{ "type": "string" }, { "type": "number" }, { "type": "boolean" }, { "type": "null" }]
+    }
+  }
+}

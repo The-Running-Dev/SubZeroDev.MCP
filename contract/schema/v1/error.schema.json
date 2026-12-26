@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:subzerodev:mcp:v1:error",
+  "title": "Tool error",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["error"],
+  "properties": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "category", "retryable", "correlationId"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}(?![\\s\\S])" },
+        "category": {
+          "enum": [
+            "validation",
+            "authorization",
+            "not_found",
+            "precondition",
+            "conflict",
+            "limit",
+            "upstream",
+            "timeout",
+            "infrastructure"
+          ]
+        },
+        "retryable": { "type": "boolean" },
+        "correlationId": { "type": "string", "pattern": "^[!-~]{1,128}(?![\\s\\S])" }
+      }
+    }
+  }
+}

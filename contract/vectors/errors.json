@@ -1,0 +1,17 @@
+[
+  { "code": "invalid_arguments", "category": "validation", "retryable": false },
+  { "code": "cursor_invalid", "category": "validation", "retryable": false },
+  { "code": "authentication_required", "category": "authorization", "retryable": false },
+  { "code": "insufficient_scope", "category": "authorization", "retryable": false },
+  { "code": "not_found", "category": "not_found", "retryable": false },
+  { "code": "revision_unavailable", "category": "precondition", "retryable": false },
+  { "code": "cursor_expired", "category": "precondition", "retryable": false },
+  { "code": "idempotency_mismatch", "category": "conflict", "retryable": false },
+  { "code": "rate_limited", "category": "limit", "retryable": true },
+  { "code": "result_too_large", "category": "limit", "retryable": false },
+  { "code": "upstream_unavailable", "category": "upstream", "retryable": true },
+  { "code": "timeout", "category": "timeout", "retryable": true },
+  { "code": "canceled", "category": "timeout", "retryable": false },
+  { "code": "source_unverified", "category": "infrastructure", "retryable": true },
+  { "code": "internal", "category": "infrastructure", "retryable": false }
+]
