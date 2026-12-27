@@ -1,0 +1,608 @@
+[
+  {
+    "name": "no documents",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:c31e6cab23de581bfcae8bd5e0d2087de107032658f834826c2af220f0890bbd\",\"sourceId\":\"fixture\"}",
+    "documents": {},
+    "error": null
+  },
+  {
+    "name": "two documents",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/blog/2026/b\",\"collection\":\"blog\",\"completeness\":\"partial\",\"documentId\":\"blog/2026/b\",\"language\":\"en\",\"revisionId\":\"sha256:208c4c2dc5f0f3811040f1c74e51c249e118022efa07cf9d542b4509986c7d24\",\"sizeBytes\":478,\"state\":\"published\",\"tags\":[\"one\",\"two\"],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:bb99a662517605b2e7c958a68ff53cabcc4da4b7df5961926cd65b1fa5d05918\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "208c4c2dc5f0f3811040f1c74e51c249e118022efa07cf9d542b4509986c7d24": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"},{\"anchor\":\"install\",\"codeBlocks\":[{\"code\":\"npm ci\",\"language\":\"sh\"},{\"code\":\"\",\"language\":null}],\"headingPath\":[\"Getting started\",\"Install\"],\"level\":2,\"links\":[{\"text\":\"licence\",\"url\":\"https://example.com/base/licence\"},{\"text\":\"mail\",\"url\":\"mailto:hello@example.com\"}],\"text\":\"Run this — once.\\nnpm ci\\nSee the licence.\"}]}",
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": null
+  },
+  {
+    "name": "two documents share one file",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/b\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/b\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:86b204fb73bebf2b5995692ae8932bf154c391ad6d2cab1f3bcf31b3e5d94ae0\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": null
+  },
+  {
+    "name": "build is not part of the snapshot",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"other\",\"sourceRevision\":\"a1b2c3d\",\"sourceRevisionTime\":\"2026-12-27T10:00:00Z\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:5ced644ad007dfe91424d6a58cc96f21fe6daa9347bfda2b68c1540b591f9167\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": null
+  },
+  {
+    "name": "order is by UTF-16 code units",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/𐀀\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/𐀀\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/｡\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/｡\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:6c8a30be5e654189271f3e54fd179cff8fda13bfe0648bd4624a9768dc695e17\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": null
+  },
+  {
+    "name": "unknown manifest member",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"excluded\":2,\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:20a6fc75877c2913d966281f6bb9290fc547e43fca30cbd56b714243b238138a\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "unknown document member",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"sourcePath\":\"docs/a.md\",\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:8bb7c264aee8a98ced49b0b6a1d7658072e8d5c8bf0dff2f69ba7e0105ac39e7\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "draft state",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"draft\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:ac11c13ccc00c1453eecba16c15730adb31ee82bf6482b7f723e43f4af6fb7ef\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "private visibility",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"private\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:a74ea859cfaacb5a1376b89a6d4c54c466cbebdcbb3d1bc0325719571ca32d75\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "site address with a trailing slash",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com//base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com/\",\"snapshotId\":\"sha256:42a638977e37b3d8f674f68b44fb65966ca6da46db3af3627cb30256856b5eec\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "site address with a user",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://a@example.com/base/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://a@example.com\",\"snapshotId\":\"sha256:9a6a36460ded27a1a833d478cd7414eddbd46f06dc36ec247390c3a63544ec0f\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "base without a trailing slash",
+    "manifest": "{\"baseUrl\":\"/base\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:18664cf62e3a316c9a852ab26e1971084f8577a35f3c21b9ed3851b5e542096f\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "base with a dot segment",
+    "manifest": "{\"baseUrl\":\"/base/../\",\"build\":{\"generator\":\"vectors\"},\"documents\":[],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:b74b6e6a39b5ee3af45e1374eb9487f94ddaa1b06de81c2f6dc584f309d49fc9\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "address with a dot segment",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/../admin\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:aadd2c2deeb1abd24e51b5e73adb69610964e64a43aee773b38d8296c3998220\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "address with an encoded dot segment",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/%2E%2e/admin\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:48cd820ae6f8ec795ea6a50a2a3e9b9af6371583a7533b993647c7d848a8deb9\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "address ending in a dot segment",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/.\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:ee38c719bac89aad4df734641adb5fe3dbedf5020eabb6bf6202b49b95483b9b\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "address with a backslash",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/..\\\\admin\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:a732eeba4759780946e97e0efd231cfccc84b1292a9fd737057c574edb54d073\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "address with a space",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/a b\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:a3cb190d52d30ad8ded9b5e7cdc06e031896f978744f5d4cfb6f48f5a0aec34b\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "address with a control character",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/\\u0000\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:d3862dbd03b0ba9260dbc66c35ca0140b734412bbbf922aa668f87b964da3f64\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "dots inside a segment are allowed",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/v1.2/..a/a..\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:4410ac6f90c086b8e78a55fade049b79aadfbd49a5e73d1eae5fbf49cfae051c\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": null
+  },
+  {
+    "name": "a non-ASCII space is not a space",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/a ﻿\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:9001e3cf709f696ce3ba2f08e4ea45ef00eda0bd03a1b3f848b3ccb68c07b285\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": null
+  },
+  {
+    "name": "unknown build member",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"excluded\":2,\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:5ced644ad007dfe91424d6a58cc96f21fe6daa9347bfda2b68c1540b591f9167\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "source identifier with a capital",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:3f8e8fa5e93454acdd80264164ad924a16a1c5e4ec7c22037e3dc38082772ce7\",\"sourceId\":\"Fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "collection with a capital",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/Docs/a\",\"collection\":\"Docs\",\"completeness\":\"complete\",\"documentId\":\"Docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:d344f48bc8f9695ee161e909cf3f9e8c391619009fb87969c09b3ecbe884539d\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "identifier with a control character",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\\n\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:c815ac64ef9de5c6738473d4281cfa2e7fdcff65417e2291a0189360491aaf28\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "identifier too long",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:be5be8e9c0be2dc553f61a4b50f68f1a1bfca2cd91d0b5ea785d544b5e6565b8\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "identifier length counts code points",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀𐀀\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:f69b6f278479e53fdeddca841239bfc9e628aa46bcfb86c2997ee6bfe825c928\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": null
+  },
+  {
+    "name": "repeated tag",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[\"a\",\"a\"],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:a351ceea1cfe2bb61d95f995e7d5889bd72c4b6117987c98228f379bbd5133c8\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "unknown completeness",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"full\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:03578b52bf8cd5b3d61a8963626787ae511ff52a7425fe3330b1d05363bdb8e5\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "manifest is not JSON",
+    "manifest": "not json",
+    "documents": {},
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "manifest in another form",
+    "manifest": "{\n  \"formatVersion\": \"1.0\",\n  \"sourceId\": \"fixture\",\n  \"siteUrl\": \"https://example.com\",\n  \"baseUrl\": \"/base/\",\n  \"locale\": \"en\",\n  \"snapshotId\": \"sha256:5ced644ad007dfe91424d6a58cc96f21fe6daa9347bfda2b68c1540b591f9167\",\n  \"documents\": [\n    {\n      \"documentId\": \"docs/a\",\n      \"revisionId\": \"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\n      \"collection\": \"docs\",\n      \"title\": \"Getting started\",\n      \"canonicalUrl\": \"https://example.com/base/docs/a\",\n      \"language\": \"en\",\n      \"tags\": [],\n      \"state\": \"published\",\n      \"visibility\": \"public\",\n      \"completeness\": \"complete\",\n      \"sizeBytes\": 153\n    }\n  ],\n  \"build\": {\n    \"generator\": \"vectors\"\n  }\n}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "final newline",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:5ced644ad007dfe91424d6a58cc96f21fe6daa9347bfda2b68c1540b591f9167\",\"sourceId\":\"fixture\"}\n",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "byte order mark",
+    "manifest": "﻿{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:5ced644ad007dfe91424d6a58cc96f21fe6daa9347bfda2b68c1540b591f9167\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "repeated member name",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"fr\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:5ced644ad007dfe91424d6a58cc96f21fe6daa9347bfda2b68c1540b591f9167\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "lone surrogate in a title",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"\\ud800\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:82e98ebfa90caba92936d03774d2fe18d71b4141dc246f384954d187b25d0f33\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "manifest_invalid"
+  },
+  {
+    "name": "not sorted",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/blog/2026/b\",\"collection\":\"blog\",\"completeness\":\"partial\",\"documentId\":\"blog/2026/b\",\"language\":\"en\",\"revisionId\":\"sha256:208c4c2dc5f0f3811040f1c74e51c249e118022efa07cf9d542b4509986c7d24\",\"sizeBytes\":478,\"state\":\"published\",\"tags\":[\"one\",\"two\"],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:6ed068893a9181758f0670da98d1515e619e5b401a21c2f9ff50401928fa23bc\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "208c4c2dc5f0f3811040f1c74e51c249e118022efa07cf9d542b4509986c7d24": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"},{\"anchor\":\"install\",\"codeBlocks\":[{\"code\":\"npm ci\",\"language\":\"sh\"},{\"code\":\"\",\"language\":null}],\"headingPath\":[\"Getting started\",\"Install\"],\"level\":2,\"links\":[{\"text\":\"licence\",\"url\":\"https://example.com/base/licence\"},{\"text\":\"mail\",\"url\":\"mailto:hello@example.com\"}],\"text\":\"Run this — once.\\nnpm ci\\nSee the licence.\"}]}",
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_order"
+  },
+  {
+    "name": "sorted by code points",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/｡\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/｡\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/𐀀\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/𐀀\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:6397505935fdbf2e5b1af8fbd5c55de4715c636a413d3ca1752a8e60abba7925\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_order"
+  },
+  {
+    "name": "duplicate document",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:a61ffcfa456c6161002e88c1a48608e6f85f6a4e4f5523a408110d1254dbcf42\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "duplicate_document"
+  },
+  {
+    "name": "identifier outside its collection",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"blog\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:9d616bdc63e8e65bd1e9e30150c9356a2070f796b58549800ae1d670204b352a\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_id_collection"
+  },
+  {
+    "name": "address on another site",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.org/base/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:061cfafbfa3fc90af873c3a8971a06fd54aa502b191cf0bc121c4089d9e9db8f\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "url_outside_site"
+  },
+  {
+    "name": "address outside the base",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:b8db72a01629a58752b9202cbb8ef6d9ce7d02eb16754cd47b4bd0b4c798f1ea\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "url_outside_site"
+  },
+  {
+    "name": "title changed after sealing",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Changed\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:5ced644ad007dfe91424d6a58cc96f21fe6daa9347bfda2b68c1540b591f9167\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "snapshot_mismatch"
+  },
+  {
+    "name": "soft hyphen in an identifier",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"do­cs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:988100ec58edf9a7014ade43ca22a7022870526f0bb02697b93672791bef26cd\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_id_collection"
+  },
+  {
+    "name": "soft hyphen in an address",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://exam­ple.com/base/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:21da005c09bf9de53bef4c8fcf26cc8d4426b1fa2f943f0fc7dd0977bda29d58\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "url_outside_site"
+  },
+  {
+    "name": "file absent",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:5ced644ad007dfe91424d6a58cc96f21fe6daa9347bfda2b68c1540b591f9167\",\"sourceId\":\"fixture\"}",
+    "documents": {},
+    "error": "document_missing"
+  },
+  {
+    "name": "wrong size",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":1,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:b678d015c8c4942274d9b477dbe9325ca2641282b7d89967b281b2d3f239c453\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_mismatch"
+  },
+  {
+    "name": "file changed",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:5ced644ad007dfe91424d6a58cc96f21fe6daa9347bfda2b68c1540b591f9167\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Instal1 the package.\"}]}"
+    },
+    "error": "document_mismatch"
+  },
+  {
+    "name": "file is not JSON",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:7ccfa1fbf3940e6f0c0375d87c0f9235a50514e14cb427bdfaf5077987b26ccf\",\"sizeBytes\":8,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:d1be81e4ceb9b5214265a2aa14e919facd6eda10138d44e490d74825e5e36472\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "7ccfa1fbf3940e6f0c0375d87c0f9235a50514e14cb427bdfaf5077987b26ccf": "not json"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "unknown document file member",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:2cea8884192434ebb0e7807ed6da860d170dfa5e4dc46c64b55f36c8248bef65\",\"sizeBytes\":178,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:c5caae59945ecfde618fc0b4c2cde604d9eb7ff7f118bed91d0bfda56f36c46e\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "2cea8884192434ebb0e7807ed6da860d170dfa5e4dc46c64b55f36c8248bef65": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}],\"sourcePath\":\"docs/a.md\"}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "no sections",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9376ad3783eaabdd425d95f79582894ca2d8074935b41555069729512936bb98\",\"sizeBytes\":37,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:f9fc9d68eddc910d7ab33162f98b0646543bd7e854222efb85ae079ab067382a\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9376ad3783eaabdd425d95f79582894ca2d8074935b41555069729512936bb98": "{\"formatVersion\":\"1.0\",\"sections\":[]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "file in another form",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:bf72709299069dc5f0aa41e7755585c4c380927f8362a5edbdac2df4f495a9c1\",\"sizeBytes\":239,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:0a30e1f8779507766c5e2b65fa58d284f2cedcf131ceedbb78d62eae8c9865f0\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "bf72709299069dc5f0aa41e7755585c4c380927f8362a5edbdac2df4f495a9c1": "{\n  \"formatVersion\": \"1.0\",\n  \"sections\": [\n    {\n      \"anchor\": null,\n      \"codeBlocks\": [],\n      \"headingPath\": [\n        \"Getting started\"\n      ],\n      \"level\": 1,\n      \"links\": [],\n      \"text\": \"Install the package.\"\n    }\n  ]\n}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "repeated member name in a file",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:074a984f67188fc5231724a09072e1a94502eea6533c899214297c87ab85c5d5\",\"sizeBytes\":163,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:a315d58a0aedca0771f766af061b878fd5ec5072461a4164b050e829ce4e88cb\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "074a984f67188fc5231724a09072e1a94502eea6533c899214297c87ab85c5d5": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":2,\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "script link",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:fccdf9d2aea09a2d7897f7f661af71022bcf5e34a3b68935ca1d7f7c520866f5\",\"sizeBytes\":193,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:9d96af39622145b2021b33743d4180212d5a48c34e6f86823b7e48616c625fec\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "fccdf9d2aea09a2d7897f7f661af71022bcf5e34a3b68935ca1d7f7c520866f5": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[{\"text\":\"x\",\"url\":\"javascript:alert(1)\"}],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "relative link",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:757d8610aedc04d65834ef5992eed194287b8241d0edb7311c6bbea3de71e531\",\"sizeBytes\":181,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:bbf6e15a9a032314dae24ee758dee907a64f738f94ec0a7d0a236703f3dc101f\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "757d8610aedc04d65834ef5992eed194287b8241d0edb7311c6bbea3de71e531": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[{\"text\":\"x\",\"url\":\"/base/a\"}],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "carriage return in text",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9482985b0ad67d3e33f8dbae04736fabfdc826f7a93aa152c0e9a8a6e8644126\",\"sizeBytes\":139,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:417ad83fbe2811b63a3b607654076d761c5c15c63b198f08c4630da1f566d93b\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9482985b0ad67d3e33f8dbae04736fabfdc826f7a93aa152c0e9a8a6e8644126": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"a\\r\\nb\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "lone surrogate in a file",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:f2621bdd563044b1274c1f31487af9551e003175dfb51161121525bf5e434c8f\",\"sizeBytes\":125,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:47dcd3fd9515dcaaab854ce95c9c0cdd3b8d456fa7a8bde10d83d574e43488dc\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "f2621bdd563044b1274c1f31487af9551e003175dfb51161121525bf5e434c8f": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"a\"],\"level\":1,\"links\":[],\"text\":\"\\ud800\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "null anchor after the first",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:5e8a093e9c8413994ca3ed7f01f91770b40712602f6251a2972f6121974f89b1\",\"sizeBytes\":269,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:2d7025bee436f03a9977c30aa778ff633d1151955fe9dc4e644b888e199fc96a\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "5e8a093e9c8413994ca3ed7f01f91770b40712602f6251a2972f6121974f89b1": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":\"a\",\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"},{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "anchor_invalid"
+  },
+  {
+    "name": "repeated anchor",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:8f8b3b5c89389d37b37ffc6384204d7ec8edd910293b18d07f2b2f77233b4e64\",\"sizeBytes\":268,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:a55d65f089af9ca699e0d16372f9865651918ada5d1a459c503aeaf070151efb\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "8f8b3b5c89389d37b37ffc6384204d7ec8edd910293b18d07f2b2f77233b4e64": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":\"a\",\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"},{\"anchor\":\"a\",\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "anchor_invalid"
+  },
+  {
+    "name": "unknown section member",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:a79fa453649a3aba86df6f2eeea1e618eb90c1c7575f004bc3be109452c2ab1c\",\"sizeBytes\":178,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:fcb498156f1aca3f219b83c3bf3f03b60d425c97b3f68f49597e8bc15a9f6504\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "a79fa453649a3aba86df6f2eeea1e618eb90c1c7575f004bc3be109452c2ab1c": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"sourcePath\":\"docs/a.md\",\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "unknown link member",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:b2f183f53a5aec42851d31ee7e20cfeef2d10f958bce7db37d72cd740e6ae56e\",\"sizeBytes\":204,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:ad15215770a197012b8f8ae0f8fcf5e627b3c2525851ef2d926185d1bf0b7a99\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "b2f183f53a5aec42851d31ee7e20cfeef2d10f958bce7db37d72cd740e6ae56e": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[{\"rel\":\"x\",\"text\":\"x\",\"url\":\"https://example.com/\"}],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "unknown code block member",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:850ddb7c4cddfb8323f759e5a19707554090725f611e59c03baaed9e1fd0b84b\",\"sizeBytes\":192,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:6308aff164c63d5f923d2695c67bfe1fedc21993c5f19bafa69f6da8886b7380\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "850ddb7c4cddfb8323f759e5a19707554090725f611e59c03baaed9e1fd0b84b": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[{\"code\":\"\",\"language\":null,\"title\":\"x\"}],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "level out of range",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:ec6d53df9ae1a003fd2a155324945166351fb9d8d39578f94ed1a13f2c616a04\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:55d9eb4d420934dc16874d26cafd3e965f431f5de03988d0412cdc91f05f26a1\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "ec6d53df9ae1a003fd2a155324945166351fb9d8d39578f94ed1a13f2c616a04": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":7,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "empty heading path",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:6870e142e73f2d8ec8e71ba4f0d55af657f4b1f3470f74f2abe80fe5d7942b67\",\"sizeBytes\":136,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:cf68a145d44649e0ade2599bcfdcbc072239a92c0379dccf2ae7762eb6c4add4\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "6870e142e73f2d8ec8e71ba4f0d55af657f4b1f3470f74f2abe80fe5d7942b67": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "empty anchor",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:173d4a95769455d3299ca2981fa2233aedd5f41edaa390dd6df94a1ee534077c\",\"sizeBytes\":151,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:fb9de2b9411c0ae572aa77c9b993ab69161cedd7d0a3f78875196fdd1ccc00d6\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "173d4a95769455d3299ca2981fa2233aedd5f41edaa390dd6df94a1ee534077c": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":\"\",\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "carriage return in code",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:43612aef984a5c2e121b9ad0ccadb561df87611bc8dc691e0c6e995bd2f61f80\",\"sizeBytes\":183,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:16949f5eeb9e2b99dce28f7c01678bebe63ad3ffb58b75a7e08c7980ff7557dd\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "43612aef984a5c2e121b9ad0ccadb561df87611bc8dc691e0c6e995bd2f61f80": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[{\"code\":\"a\\r\",\"language\":null}],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "link without a host",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:800d2f27c7ceba2eb0550babd2bb03a34400d63ba61c585315ed69368be5ee83\",\"sizeBytes\":182,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:57603ae131a104a498c2f7d00bf4895b737047a259ecc36cdb6e009c66893472\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "800d2f27c7ceba2eb0550babd2bb03a34400d63ba61c585315ed69368be5ee83": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[{\"text\":\"x\",\"url\":\"https://\"}],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "link with a space",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:04f48249a78c8bcdaf047e6c550e204c7048a89283fbc5c6cae6a820d0a0eb4a\",\"sizeBytes\":197,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:02ec8a88bb10c03e4d5f0a7410bd76768af6fe9270d4d3c6f384fd38ee24b8ca\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "04f48249a78c8bcdaf047e6c550e204c7048a89283fbc5c6cae6a820d0a0eb4a": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[{\"text\":\"x\",\"url\":\"https://example.com/a b\"}],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "file with a byte order mark",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:80af52baa7f586d314bdba7627ccc118dcfd423a72fa7dcbea7efbd7439dadff\",\"sizeBytes\":156,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:db5cfbc7722a5da814ba1c1c4d922927b861ccdd045f4449dd1dd28485fd0045\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "80af52baa7f586d314bdba7627ccc118dcfd423a72fa7dcbea7efbd7439dadff": "﻿{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "file is not UTF-8",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:158b155bcd59ace9b50fc3d8ba8bde56c59ae9782f8fc80260aa117a5532231c\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:34519c1663c2ddd02728b93c630e786a057b96638cd960160962237dc3251d70\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "158b155bcd59ace9b50fc3d8ba8bde56c59ae9782f8fc80260aa117a5532231c": {
+        "base64": "eyJmb3JtYXRWZXJzaW9uIjoiMS4wIiwic2VjdGlvbnMiOlt7ImFuY2hvciI6bnVsbCwiY29kZUJsb2NrcyI6W10sImhlYWRpbmdQYXRoIjpbIkdldHRpbmcgc3RhcnRlZCJdLCJsZXZlbCI6MSwibGlua3MiOltdLCJ0ZXh0Ijoi/25zdGFsbCB0aGUgcGFja2FnZS4ifV19"
+      }
+    },
+    "error": "document_invalid"
+  },
+  {
+    "name": "order before collection",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/b\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/b\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"blog\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:bacfbc0098a49af7163ec9d0c3f4e0d9356a7e9c2468dea583d643d8f0ada963\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_order"
+  },
+  {
+    "name": "collection before address",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.org/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/b\",\"collection\":\"blog\",\"completeness\":\"complete\",\"documentId\":\"docs/b\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:754c5ff0e7ea0253299f6bf66a3b498b49b834d50008339332c6821ffee27c50\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_id_collection"
+  },
+  {
+    "name": "address before snapshot",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.org/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "url_outside_site"
+  },
+  {
+    "name": "snapshot before files",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":153,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"sourceId\":\"fixture\"}",
+    "documents": {},
+    "error": "snapshot_mismatch"
+  },
+  {
+    "name": "every file is present before any is checked",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":1,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/b\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/b\",\"language\":\"en\",\"revisionId\":\"sha256:208c4c2dc5f0f3811040f1c74e51c249e118022efa07cf9d542b4509986c7d24\",\"sizeBytes\":478,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:f75aa1b98b5ba7b58d6bc4f1c1ec064b537e3d8ca9f206d66656d689204a9871\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_missing"
+  },
+  {
+    "name": "every digest before any content",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:57c930c9565e147f4ccb7e58d8227ebc4f63e39bda4fe1254094b5a491f1e1e9\",\"sizeBytes\":170,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/b\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/b\",\"language\":\"en\",\"revisionId\":\"sha256:9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6\",\"sizeBytes\":1,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:e42b972223e55df49dc6d259178d4cb19224faee1d5a957c195554ab8bf43cb8\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "57c930c9565e147f4ccb7e58d8227ebc4f63e39bda4fe1254094b5a491f1e1e9": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}],\"sourcePath\":\"x\"}",
+      "9138b110c892a8beb49169d3110c2fe31b20e435deb20e16056c80b88716b1a6": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}"
+    },
+    "error": "document_mismatch"
+  },
+  {
+    "name": "every file is valid before any anchor",
+    "manifest": "{\"baseUrl\":\"/base/\",\"build\":{\"generator\":\"vectors\"},\"documents\":[{\"canonicalUrl\":\"https://example.com/base/docs/a\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/a\",\"language\":\"en\",\"revisionId\":\"sha256:8f8b3b5c89389d37b37ffc6384204d7ec8edd910293b18d07f2b2f77233b4e64\",\"sizeBytes\":268,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"},{\"canonicalUrl\":\"https://example.com/base/docs/b\",\"collection\":\"docs\",\"completeness\":\"complete\",\"documentId\":\"docs/b\",\"language\":\"en\",\"revisionId\":\"sha256:57c930c9565e147f4ccb7e58d8227ebc4f63e39bda4fe1254094b5a491f1e1e9\",\"sizeBytes\":170,\"state\":\"published\",\"tags\":[],\"title\":\"Getting started\",\"visibility\":\"public\"}],\"formatVersion\":\"1.0\",\"locale\":\"en\",\"siteUrl\":\"https://example.com\",\"snapshotId\":\"sha256:0c40833178e882fe0e070b62d9037a8b74d9d80912c03717c31035257f3f1065\",\"sourceId\":\"fixture\"}",
+    "documents": {
+      "8f8b3b5c89389d37b37ffc6384204d7ec8edd910293b18d07f2b2f77233b4e64": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":\"a\",\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"},{\"anchor\":\"a\",\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}]}",
+      "57c930c9565e147f4ccb7e58d8227ebc4f63e39bda4fe1254094b5a491f1e1e9": "{\"formatVersion\":\"1.0\",\"sections\":[{\"anchor\":null,\"codeBlocks\":[],\"headingPath\":[\"Getting started\"],\"level\":1,\"links\":[],\"text\":\"Install the package.\"}],\"sourcePath\":\"x\"}"
+    },
+    "error": "document_invalid"
+  }
+]
