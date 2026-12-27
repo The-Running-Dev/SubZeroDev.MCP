@@ -3,8 +3,9 @@
 Shared MCP tool contract, content bundle format and server packages for SubZeroDev products.
 
 **Status:** the contract is drafted, the TypeScript contracts package checks the schema profile and
-computes the contract digest, and the TypeScript server serves tools over HTTP. There is no client
-or .NET package yet, and nothing is published.
+computes the contract digest, the TypeScript server serves tools over HTTP, and conformance cases run
+against it. In .NET there is only a test that computes the digest vectors. There is no client or .NET
+package yet, and nothing is published.
 
 ## Layout
 
@@ -13,7 +14,8 @@ or .NET package yet, and nothing is published.
 | [`contract`](contract/README.md) | Schemas, spec and vectors |
 | `ts/packages/contracts` | `@subzerodevelopment/mcp-contracts` |
 | `ts/packages/server` | `@subzerodevelopment/mcp-server` |
-| `conformance` | The synthetic read-only tool |
+| [`conformance`](conformance/README.md) | Cases run over HTTP, their TypeScript host and synthetic tools |
+| `dotnet` | The .NET digest-vector test |
 | `scripts` | Repository checks |
 
 ## Build and test
@@ -25,6 +27,13 @@ npm ci
 npm run build
 npm run check:deps
 npm test
+```
+
+The .NET test needs the .NET 10 SDK.
+
+```sh
+cd dotnet
+dotnet test
 ```
 
 ## Dependency rules

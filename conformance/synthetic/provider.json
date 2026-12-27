@@ -22,6 +22,96 @@
       "permission": "synthetic.read",
       "output": { "untrusted": true },
       "limits": { "timeoutMs": 5000, "maxResultBytes": 65536 }
+    },
+    {
+      "name": "synthetic_admin",
+      "title": "Admin",
+      "description": "A read tool that needs another permission.",
+      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": { "text": { "type": "string" } }
+      },
+      "effect": "read",
+      "permission": "synthetic.admin",
+      "output": { "untrusted": false },
+      "limits": { "timeoutMs": 5000, "maxResultBytes": 65536 }
+    },
+    {
+      "name": "synthetic_note",
+      "title": "Note",
+      "description": "A write tool that keeps nothing. It returns the text it is given.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": { "text": { "type": "string", "maxLength": 1000 } }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": { "text": { "type": "string" } }
+      },
+      "effect": "write",
+      "permission": "synthetic.write",
+      "output": { "untrusted": false },
+      "limits": { "timeoutMs": 5000, "maxResultBytes": 65536 }
+    },
+    {
+      "name": "synthetic_wait",
+      "title": "Wait",
+      "description": "Answers after the given number of milliseconds, unless it is cancelled.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ms"],
+        "properties": { "ms": { "type": "integer", "minimum": 0, "maximum": 60000 } }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["waitedMs"],
+        "properties": { "waitedMs": { "type": "integer" } }
+      },
+      "effect": "read",
+      "permission": "synthetic.read",
+      "output": { "untrusted": false },
+      "limits": { "timeoutMs": 30000, "maxResultBytes": 1024 }
+    },
+    {
+      "name": "synthetic_slow",
+      "title": "Slow",
+      "description": "Never answers, so that its time limit ends every call.",
+      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} },
+      "outputSchema": { "type": "object", "additionalProperties": false, "properties": {} },
+      "effect": "read",
+      "permission": "synthetic.read",
+      "output": { "untrusted": false },
+      "limits": { "timeoutMs": 200, "maxResultBytes": 1024 }
+    },
+    {
+      "name": "synthetic_fail",
+      "title": "Fail",
+      "description": "Fails in the way it is asked to.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["mode"],
+        "properties": { "mode": { "enum": ["throw", "not_found", "bad_output", "too_large"] } }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": { "text": { "type": "string" } }
+      },
+      "effect": "read",
+      "permission": "synthetic.read",
+      "output": { "untrusted": false },
+      "limits": { "timeoutMs": 5000, "maxResultBytes": 1024 }
     }
   ]
 }
