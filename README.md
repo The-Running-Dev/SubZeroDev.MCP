@@ -4,8 +4,9 @@ Shared MCP tool contract, content bundle format and server packages for SubZeroD
 
 **Status:** the contract is drafted, the TypeScript contracts package checks the schema profile and
 computes the contract digest, the TypeScript server serves tools over HTTP, and conformance cases run
-against it. In .NET there is only a test that computes the digest vectors. There is no client or .NET
-package yet, and nothing is published.
+against it. The content bundle format is drafted, with vectors, and nothing writes or reads it yet.
+In .NET there is only a test that computes the digest vectors. There is no client or .NET package yet,
+and nothing is published.
 
 ## Layout
 
