@@ -52,3 +52,21 @@ with no rule, and an MCP SDK dependency that is not pinned to one version. The r
 ## Licence
 
 [MIT](LICENSE).
+
+## Publishing
+
+`@subzerodevelopment/mcp-contracts` and `@subzerodevelopment/docusaurus-plugin-mcp-content` can be
+published to npm. The other packages are private. Publishing is done by hand, by an owner of the
+`@subzerodevelopment` npm scope, from a clean checkout of `main`. Contracts goes first, because the
+plugin depends on that exact version:
+
+```sh
+npm ci
+npm run build
+npm test
+npm publish -w ts/packages/contracts
+npm publish -w ts/packages/docusaurus-plugin
+```
+
+A published version cannot be replaced, so raise `version` in both packages, and in the packages
+that depend on them, before publishing again.

@@ -1,9 +1,17 @@
 {
   "name": "@subzerodevelopment/mcp-contracts",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Types and rules of the SubZeroDev MCP contract",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/The-Running-Dev/SubZeroDev.Mcp.git",
+    "directory": "ts/packages/contracts"
+  },
+  "homepage": "https://github.com/The-Running-Dev/SubZeroDev.Mcp/tree/main/ts/packages/contracts#readme",
+  "bugs": {
+    "url": "https://github.com/The-Running-Dev/SubZeroDev.Mcp/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -14,5 +22,13 @@
       "default": "./dist/index.js"
     }
   },
-  "files": ["dist"]
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "tsc -b --force"
+  }
 }
