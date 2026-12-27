@@ -58,6 +58,21 @@ visible only to a caller permitted to call it. A policy that fails or cannot ans
 On an authenticated HTTP endpoint a request without a valid token is refused by the transport with
 401. `authentication_required` is for transports that have no such step.
 
+## Stdio
+
+Over stdio one endpoint is chosen when the server starts, and each line is one JSON-RPC message.
+A pipe has no `Host`, `Origin` or token, so **only a public endpoint is served**, and the caller
+holds its anonymous permissions. The order starts at the size limit: a line, without its line ending,
+is at most `http.maxRequestBytes` long, 65536 unless set. Every later step is the same. Blank lines
+are ignored, and a last line without a line ending is not read.
+
+A line that is too long, is not UTF-8 or JSON, or is not one JSON-RPC message is not a call. It is
+answered with an error whose `id` is `null`: `-32700` when it cannot be read as JSON, otherwise
+`-32600`. A request whose `id` is still unanswered is refused with `-32600`.
+
+The connection has state, so `notifications/cancelled` cancels the call it names, and a cancelled
+request is not answered. The end of the input cancels every running call.
+
 ## Input and results
 
 Absent arguments are `{}`. Arguments that fail `inputSchema` never reach the handler.

@@ -261,12 +261,22 @@ export async function readBundle(read: ReadFile): Promise<Bundle> {
   const { snapshotId, build: _, ...hashed } = manifest;
   refuse('snapshot_mismatch', sha256(canonicalize({ ...hashed })) !== snapshotId);
 
+  // A file that is not as long as it was declared is not kept, so that what is held stays within the
+  // total checked above. The reading goes on, because an absent file is reported first.
+  const lengths = new Map<string, Set<number>>();
+  for (const { revisionId, sizeBytes } of entries) {
+    const revision = hex(revisionId);
+    lengths.set(revision, (lengths.get(revision) ?? new Set()).add(sizeBytes));
+  }
   const files = new Map<string, Uint8Array>();
-  for (const revision of new Set(entries.map((entry) => hex(entry.revisionId)))) {
+  let misdeclared = false;
+  for (const [revision, declared] of lengths) {
     const bytes = await read(`docs/${revision}.json`);
     if (!bytes) throw new BundleError('document_missing');
-    files.set(revision, bytes);
+    if (declared.size === 1 && declared.has(bytes.length)) files.set(revision, bytes);
+    else misdeclared = true;
   }
+  refuse('document_mismatch', misdeclared);
   // Each file is hashed once, however many documents name it.
   const digests = new Map<string, string>();
   const digest = (revision: string) => {
@@ -276,10 +286,7 @@ export async function readBundle(read: ReadFile): Promise<Bundle> {
   };
   refuse(
     'document_mismatch',
-    entries.some((entry) => {
-      const revision = hex(entry.revisionId);
-      return files.get(revision)!.length !== entry.sizeBytes || digest(revision) !== entry.revisionId;
-    }),
+    entries.some((entry) => digest(hex(entry.revisionId)) !== entry.revisionId),
   );
   const parsed = new Map(
     [...files].map(([revision, bytes]) => [
