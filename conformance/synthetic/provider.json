@@ -1,0 +1,27 @@
+{
+  "contractVersion": "1.0",
+  "provider": { "id": "synthetic", "title": "Synthetic provider" },
+  "tools": [
+    {
+      "name": "synthetic_echo",
+      "title": "Echo",
+      "description": "Returns the text it is given. It reads and changes nothing else.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": { "text": { "type": "string", "maxLength": 1000 } }
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": { "text": { "type": "string" } }
+      },
+      "effect": "read",
+      "permission": "synthetic.read",
+      "output": { "untrusted": true },
+      "limits": { "timeoutMs": 5000, "maxResultBytes": 65536 }
+    }
+  ]
+}

@@ -2,9 +2,9 @@
 
 Shared MCP tool contract, content bundle format and server packages for SubZeroDev products.
 
-**Status:** the contract is drafted, and the TypeScript contracts package checks the schema profile
-and computes the contract digest. There is no working server or client yet, and nothing is
-published.
+**Status:** the contract is drafted, the TypeScript contracts package checks the schema profile and
+computes the contract digest, and the TypeScript server serves tools over HTTP. There is no client
+or .NET package yet, and nothing is published.
 
 ## Layout
 
@@ -13,6 +13,7 @@ published.
 | [`contract`](contract/README.md) | Schemas, spec and vectors |
 | `ts/packages/contracts` | `@subzerodevelopment/mcp-contracts` |
 | `ts/packages/server` | `@subzerodevelopment/mcp-server` |
+| `conformance` | The synthetic read-only tool |
 | `scripts` | Repository checks |
 
 ## Build and test

@@ -11,7 +11,15 @@ Host/Origin → size limit → authenticate → resolve endpoint and tenant
 ```
 
 A call that reaches no handler still gets an audit record. A record holds the tool, outcome,
-duration, sizes and correlation ID, and never arguments, result content or tokens.
+duration, sizes and correlation ID, and never arguments, result content or tokens. A request that
+the transport refuses (403, 413, 401, 404, or a body that is not one JSON-RPC message sent as JSON)
+is not a call. A call that the protocol layer refuses is recorded with the outcome `rejected`.
+
+`limits.timeoutMs` covers the handler and redaction. A policy that has not answered within it denies.
+
+On protocol 2025-06-18 and 2025-11-25 a client cancels with `notifications/cancelled`, which a
+stateless server cannot match to the call. It is ignored: closing the connection cancels the call,
+and otherwise only `limits.timeoutMs` ends it.
 
 ## Failures
 
