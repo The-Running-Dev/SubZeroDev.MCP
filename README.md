@@ -2,12 +2,13 @@
 
 Shared MCP tool contract, content bundle format and server packages for SubZeroDev products.
 
-**Status:** repository skeleton. There is no contract or working code yet, and nothing is published.
+**Status:** the contract is drafted. There is no working server or client yet, and nothing is published.
 
 ## Layout
 
 | Path | Holds |
 |---|---|
+| [`contract`](contract/README.md) | Schemas, spec and vectors |
 | `ts/packages/contracts` | `@subzerodevelopment/mcp-contracts` |
 | `ts/packages/server` | `@subzerodevelopment/mcp-server` |
 | `scripts` | Repository checks |

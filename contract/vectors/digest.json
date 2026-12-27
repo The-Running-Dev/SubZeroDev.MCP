@@ -1,0 +1,292 @@
+[
+  {
+    "name": "no tools",
+    "tools": [],
+    "canonical": "[]",
+    "digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "name": "one tool",
+    "tools": [
+      {
+        "name": "alpha",
+        "title": "alpha",
+        "description": "Tool alpha",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "read",
+        "permission": "fixture.read",
+        "output": {
+          "untrusted": false
+        },
+        "limits": {
+          "timeoutMs": 5000,
+          "maxResultBytes": 65536
+        }
+      }
+    ],
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":false}]",
+    "digest": "sha256:b780cb9cbf3941b37091abbb8902c6fd2cc1b327cc5700b5c51620d2dafaa8f4"
+  },
+  {
+    "name": "two tools",
+    "tools": [
+      {
+        "name": "alpha",
+        "title": "alpha",
+        "description": "Tool alpha",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "read",
+        "permission": "fixture.read",
+        "output": {
+          "untrusted": false
+        },
+        "limits": {
+          "timeoutMs": 5000,
+          "maxResultBytes": 65536
+        }
+      },
+      {
+        "name": "beta",
+        "title": "beta",
+        "description": "Tool beta",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "write",
+        "permission": "fixture.read",
+        "output": {
+          "untrusted": false
+        },
+        "limits": {
+          "timeoutMs": 5000,
+          "maxResultBytes": 65536
+        }
+      }
+    ],
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":false},{\"description\":\"Tool beta\",\"effect\":\"write\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"beta\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"beta\",\"untrusted\":false}]",
+    "digest": "sha256:726b881dec65d05c6d396df0035e3c818dc3027ed59f241f1661d01c72900daf"
+  },
+  {
+    "name": "two tools, declared in the other order",
+    "tools": [
+      {
+        "name": "beta",
+        "title": "beta",
+        "description": "Tool beta",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "write",
+        "permission": "fixture.read",
+        "output": {
+          "untrusted": false
+        },
+        "limits": {
+          "timeoutMs": 5000,
+          "maxResultBytes": 65536
+        }
+      },
+      {
+        "name": "alpha",
+        "title": "alpha",
+        "description": "Tool alpha",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "read",
+        "permission": "fixture.read",
+        "output": {
+          "untrusted": false
+        },
+        "limits": {
+          "timeoutMs": 5000,
+          "maxResultBytes": 65536
+        }
+      }
+    ],
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":false},{\"description\":\"Tool beta\",\"effect\":\"write\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"beta\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"beta\",\"untrusted\":false}]",
+    "digest": "sha256:726b881dec65d05c6d396df0035e3c818dc3027ed59f241f1661d01c72900daf"
+  },
+  {
+    "name": "two tools, other permission and limits",
+    "tools": [
+      {
+        "name": "alpha",
+        "title": "alpha",
+        "description": "Tool alpha",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "read",
+        "permission": "other.read",
+        "output": {
+          "untrusted": false
+        },
+        "limits": {
+          "timeoutMs": 1,
+          "maxResultBytes": 1
+        }
+      },
+      {
+        "name": "beta",
+        "title": "beta",
+        "description": "Tool beta",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "write",
+        "permission": "fixture.read",
+        "output": {
+          "untrusted": false
+        },
+        "limits": {
+          "timeoutMs": 5000,
+          "maxResultBytes": 65536
+        }
+      }
+    ],
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":false},{\"description\":\"Tool beta\",\"effect\":\"write\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"beta\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"beta\",\"untrusted\":false}]",
+    "digest": "sha256:726b881dec65d05c6d396df0035e3c818dc3027ed59f241f1661d01c72900daf"
+  },
+  {
+    "name": "one tool, results untrusted",
+    "tools": [
+      {
+        "name": "alpha",
+        "title": "alpha",
+        "description": "Tool alpha",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "read",
+        "permission": "fixture.read",
+        "output": {
+          "untrusted": true
+        },
+        "limits": {
+          "timeoutMs": 5000,
+          "maxResultBytes": 65536
+        }
+      }
+    ],
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":true}]",
+    "digest": "sha256:5fad9407b35ed5937d05a011b74e735289a9dbe2d0669d0ca72cb737da6ac6ce"
+  },
+  {
+    "name": "awkward keys, numbers and astral characters",
+    "tools": [
+      {
+        "name": "gamma",
+        "title": "gamma",
+        "description": "astral 😀",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "2": {
+              "type": "string",
+              "default": "😀"
+            },
+            "9": {
+              "type": "number",
+              "const": -0
+            },
+            "10": {
+              "type": "number",
+              "maximum": 1e+21,
+              "default": {
+                "9": 100000000000000000000,
+                "10": 1e-7,
+                "__proto__": 1
+              }
+            },
+            "😀": {
+              "type": "string"
+            },
+            "דּ": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "9"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "read",
+        "permission": "fixture.read",
+        "output": {
+          "untrusted": false
+        },
+        "limits": {
+          "timeoutMs": 5000,
+          "maxResultBytes": 65536
+        }
+      }
+    ],
+    "canonical": "[{\"description\":\"astral 😀\",\"effect\":\"read\",\"inputSchema\":{\"properties\":{\"10\":{\"default\":{\"10\":1e-7,\"9\":100000000000000000000,\"__proto__\":1},\"maximum\":1e+21,\"type\":\"number\"},\"2\":{\"default\":\"😀\",\"type\":\"string\"},\"9\":{\"const\":0,\"type\":\"number\"},\"😀\":{\"type\":\"string\"},\"דּ\":{\"type\":\"string\"}},\"required\":[\"9\"],\"type\":\"object\"},\"name\":\"gamma\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"gamma\",\"untrusted\":false}]",
+    "digest": "sha256:5296673e470344d483a8f0c27f985b0ae1ae66f4c2cb859bcfd9b9f91eeeaaf5"
+  }
+]

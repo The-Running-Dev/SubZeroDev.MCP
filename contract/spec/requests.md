@@ -1,0 +1,77 @@
+# Requests, results and errors
+
+## Order
+
+Every call passes these steps in this order. A step that fails ends the call.
+
+```text
+Host/Origin → size limit → authenticate → resolve endpoint and tenant
+→ visibility → permission → validate input → limits → handler
+→ validate output → redact → audit → respond
+```
+
+A call that reaches no handler still gets an audit record. A record holds the tool, outcome,
+duration, sizes and correlation ID, and never arguments, result content or tokens.
+
+## Failures
+
+| Failure | Answer |
+|---|---|
+| `Host` or `Origin` refused | HTTP 403 |
+| Request body over `http.maxRequestBytes` | HTTP 413 |
+| Missing or invalid token on an authenticated endpoint | HTTP 401 |
+| No endpoint at the path | HTTP 404 |
+| Tool unknown or not visible | JSON-RPC error, below |
+| Visible tool not permitted | `insufficient_scope` |
+| Arguments fail `inputSchema` | `invalid_arguments` |
+| A limit on call rate or concurrency | `rate_limited` |
+| The handler reports a code from `vectors/errors.json` | that code |
+| The handler fails in any other way | `internal` |
+| The handler passes `limits.timeoutMs` | `timeout` |
+| The caller cancels | `canceled` in the audit record; MCP sends no response |
+| The result holds a lone surrogate or a non-finite number | `internal` |
+| The result fails `outputSchema` | `internal` |
+| The result passes `limits.maxResultBytes` | `result_too_large` |
+
+A code in this table is a tool error. An error never carries the text of an exception.
+
+## Visibility and permission
+
+A tool is visible when the endpoint exposes it and the policy shows it to the caller. A tool is
+permitted when the policy also lets the caller call it. Unless a policy says otherwise, a tool is
+visible only to a caller permitted to call it. A policy that fails or cannot answer denies.
+
+- `tools/list` returns the visible tools.
+- A call to a tool that is not visible, and a call to a tool that does not exist, get the same
+  JSON-RPC error: code `-32602`, message `Unknown tool`, and `data.correlationId`. Only the
+  correlation ID differs.
+- A visible tool that is not permitted gets `insufficient_scope`.
+
+On an authenticated HTTP endpoint a request without a valid token is refused by the transport with
+401. `authentication_required` is for transports that have no such step.
+
+## Input and results
+
+Absent arguments are `{}`. Arguments that fail `inputSchema` never reach the handler.
+
+A successful result carries `structuredContent`, valid against `outputSchema`, and one text block
+holding the same value as JSON. A result that fails `outputSchema` becomes `internal`.
+
+The result is checked against `outputSchema` first. `limits.maxResultBytes` is measured after
+redaction, on what is sent.
+
+`tools/list` sets `readOnlyHint` to `true` for `effect: "read"` and `false` for `effect: "write"`.
+Annotations are hints. They are never authorization.
+
+`tools/list` also sets `_meta["subzerodev/untrusted"]` on every tool to its `output.untrusted`, `true`
+or `false`. A client treats the results of a tool as untrusted unless that member is `false`.
+
+## Errors
+
+A tool error sets `isError: true` and carries one text block: the JSON of
+`schema/v1/error.schema.json`. It carries **no `structuredContent`**, because a client that checks
+structured content against `outputSchema` would reject the error itself.
+
+`vectors/errors.json` lists the codes with their category and `retryable`. On a write tool
+`retryable` is `false` for every error whose outcome is unknown, including `timeout` and
+`upstream_unavailable`. `not_found` answers both a missing item and a hidden one.

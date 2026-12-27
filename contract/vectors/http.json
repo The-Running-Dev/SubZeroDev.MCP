@@ -1,0 +1,14 @@
+[
+  {"name":"loopback by default","host":"localhost:8080","accepted":true},
+  {"name":"IPv4 loopback by default","host":"127.0.0.1","accepted":true},
+  {"name":"IPv6 loopback by default","host":"[::1]:8080","accepted":true},
+  {"name":"another name by default","host":"mcp.example.com","accepted":false},
+  {"name":"listed host, any port and case","allowedHosts":["mcp.example.com"],"allowedOrigins":["https://app.example.com"],"host":"MCP.Example.com:443","accepted":true},
+  {"name":"loopback once a list is given","allowedHosts":["mcp.example.com"],"allowedOrigins":["https://app.example.com"],"host":"localhost","accepted":false},
+  {"name":"subdomain of a listed host","allowedHosts":["mcp.example.com"],"allowedOrigins":["https://app.example.com"],"host":"a.mcp.example.com","accepted":false},
+  {"name":"listed origin","allowedHosts":["mcp.example.com"],"allowedOrigins":["https://app.example.com"],"host":"mcp.example.com","origin":"https://app.example.com","accepted":true},
+  {"name":"same host, other scheme","allowedHosts":["mcp.example.com"],"allowedOrigins":["https://app.example.com"],"host":"mcp.example.com","origin":"http://app.example.com","accepted":false},
+  {"name":"same host, other port","allowedHosts":["mcp.example.com"],"allowedOrigins":["https://app.example.com"],"host":"mcp.example.com","origin":"https://app.example.com:8443","accepted":false},
+  {"name":"any origin by default","host":"localhost","origin":"http://localhost","accepted":false},
+  {"name":"opaque origin","allowedHosts":["mcp.example.com"],"allowedOrigins":["https://app.example.com"],"host":"mcp.example.com","origin":"null","accepted":false}
+]

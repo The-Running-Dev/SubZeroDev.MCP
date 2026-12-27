@@ -1,0 +1,4178 @@
+[
+  {
+    "name": "authenticated endpoint",
+    "error": null,
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "public endpoint",
+    "error": null,
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "public",
+            "anonymousPermissions": [
+              "fixture.read"
+            ]
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "nothing exposed",
+    "error": null,
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": []
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "write tool enabled",
+    "error": null,
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read",
+            "fixture_write"
+          ],
+          "allowWrites": [
+            "fixture_write"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "no access mode",
+    "error": "access_mode_missing",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "empty access",
+    "error": "access_mode_missing",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {},
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "unknown access mode",
+    "error": "config_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "open"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "public without anonymous permissions",
+    "error": "config_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "public"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "unknown setting",
+    "error": "config_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ],
+      "debug": true
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "no endpoints",
+    "error": "config_invalid",
+    "config": {
+      "endpoints": []
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "two endpoints with one path",
+    "error": "duplicate_endpoint",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        },
+        {
+          "id": "other",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "two endpoints with one id",
+    "error": "duplicate_endpoint",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        },
+        {
+          "id": "main",
+          "path": "/other",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "tool without permission",
+    "error": "permission_missing",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "schema outside the profile",
+    "error": "schema_outside_profile",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {},
+              "oneOf": [
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "tool name with two underscores",
+    "error": "descriptor_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture__write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "other contract version",
+    "error": "descriptor_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "2.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "two providers with one id",
+    "error": "duplicate_provider",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      },
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": []
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "provider not installed",
+    "error": "unknown_provider",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture",
+            "absent"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "one tool name from two providers",
+    "error": "duplicate_tool_name",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture",
+            "second"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      },
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "second",
+          "title": "second"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "one tool name twice in a provider",
+    "error": "duplicate_tool_name",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "exposed tool that does not exist",
+    "error": "unknown_tool",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read",
+            "absent"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "allowed write that does not exist",
+    "error": "unknown_tool",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ],
+          "allowWrites": [
+            "absent"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "write tool on a public endpoint",
+    "error": "write_tool_on_public_endpoint",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "public",
+            "anonymousPermissions": [
+              "fixture.read"
+            ]
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read",
+            "fixture_write"
+          ],
+          "allowWrites": [
+            "fixture_write"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "write tool not enabled",
+    "error": "write_not_enabled",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read",
+            "fixture_write"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "access is not an object",
+    "error": "config_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": null,
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "paths that differ by case",
+    "error": "config_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/MCP",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "path with a trailing slash",
+    "error": "config_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp/",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "empty permission",
+    "error": "descriptor_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "tool without an input schema",
+    "error": "descriptor_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "input schema that is not an object schema",
+    "error": "schema_outside_profile",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "string"
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "__proto__ declared as a property",
+    "error": "schema_outside_profile",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "__proto__": {
+                  "type": "string"
+                }
+              }
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "tool name ending in a newline",
+    "error": "descriptor_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write\n",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "lone surrogate in a description",
+    "error": "descriptor_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "\ud800",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "broken provider that no endpoint names",
+    "error": "descriptor_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      },
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "unused",
+          "title": "unused"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "exposed tool without a handler",
+    "error": "handler_missing",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": []
+  },
+  {
+    "name": "no access mode, and unknown setting",
+    "error": "access_mode_missing",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ],
+      "debug": true
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "unknown setting, and two endpoints with one path",
+    "error": "config_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        },
+        {
+          "id": "other",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ],
+      "debug": true
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "two endpoints with one path, and tool without permission",
+    "error": "duplicate_endpoint",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        },
+        {
+          "id": "other",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "tool without permission, and schema outside the profile",
+    "error": "permission_missing",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {},
+              "oneOf": [
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "schema outside the profile, and other contract version",
+    "error": "schema_outside_profile",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "2.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {},
+              "oneOf": [
+                {
+                  "type": "object"
+                }
+              ]
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "other contract version, and two providers with one id",
+    "error": "descriptor_invalid",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "2.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      },
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": []
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "two providers with one id, and provider not installed",
+    "error": "duplicate_provider",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture",
+            "absent"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      },
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": []
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "provider not installed, and one tool name twice in a provider",
+    "error": "unknown_provider",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture",
+            "absent"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "one tool name twice in a provider, and exposed tool that does not exist",
+    "error": "duplicate_tool_name",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read",
+            "absent"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "exposed tool that does not exist, and write tool on a public endpoint",
+    "error": "unknown_tool",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "public",
+            "anonymousPermissions": [
+              "fixture.read"
+            ]
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read",
+            "absent",
+            "fixture_write"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "write tool on a public endpoint, and write tool not enabled",
+    "error": "write_tool_on_public_endpoint",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "public",
+            "anonymousPermissions": [
+              "fixture.read"
+            ]
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read",
+            "fixture_write"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
+    "name": "write tool not enabled, and exposed tool without a handler",
+    "error": "write_not_enabled",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read",
+            "fixture_write"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": []
+  }
+]

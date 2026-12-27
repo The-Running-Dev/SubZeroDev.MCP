@@ -1,0 +1,23 @@
+[
+  { "name": "every allowed keyword", "schema": {"type":"object","description":"d","additionalProperties":false,"required":["a"],"properties":{"a":{"type":"string","minLength":1,"maxLength":2,"default":"x","enum":["x"]},"b":{"type":"array","minItems":0,"maxItems":1,"items":{"type":"integer","minimum":0,"maximum":9}},"c":{"const":"$ref","default":{"$ref":"data, not a keyword"}}}}, "valid": true },
+  { "name": "property named like a keyword", "schema": {"type":"object","properties":{"$ref":{"type":"string"},"pattern":{"type":"string"}}}, "valid": true },
+  { "name": "__proto__ as a property name", "schema": {"type":"object","properties":{"__proto__":{"type":"string"}}}, "valid": false },
+  { "name": "object const", "schema": {"const":{"a":1}}, "valid": false },
+  { "name": "array in enum", "schema": {"enum":[[1]]}, "valid": false },
+  { "name": "$ref", "schema": {"$ref":"#/$defs/a"}, "valid": false },
+  { "name": "$defs", "schema": {"type":"object","$defs":{}}, "valid": false },
+  { "name": "$schema", "schema": {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object"}, "valid": false },
+  { "name": "pattern", "schema": {"type":"string","pattern":"^a"}, "valid": false },
+  { "name": "format", "schema": {"type":"string","format":"date"}, "valid": false },
+  { "name": "oneOf", "schema": {"oneOf":[{"type":"string"}]}, "valid": false },
+  { "name": "anyOf", "schema": {"anyOf":[{"type":"string"}]}, "valid": false },
+  { "name": "allOf", "schema": {"allOf":[{"type":"string"}]}, "valid": false },
+  { "name": "not", "schema": {"not":{"type":"string"}}, "valid": false },
+  { "name": "type list", "schema": {"type":["string","null"]}, "valid": false },
+  { "name": "open additionalProperties", "schema": {"type":"object","additionalProperties":true}, "valid": false },
+  { "name": "additionalProperties schema", "schema": {"type":"object","additionalProperties":{"type":"string"}}, "valid": false },
+  { "name": "tuple items", "schema": {"type":"array","items":[{"type":"string"}]}, "valid": false },
+  { "name": "boolean subschema", "schema": {"type":"object","properties":{"a":true}}, "valid": false },
+  { "name": "refused keyword below a property", "schema": {"type":"object","properties":{"a":{"type":"string","pattern":"x"}}}, "valid": false },
+  { "name": "refused keyword below items", "schema": {"type":"array","items":{"$ref":"#"}}, "valid": false }
+]
