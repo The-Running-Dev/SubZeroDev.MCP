@@ -1,4 +1,4 @@
 {
   "files": [],
-  "references": [{ "path": "ts/packages/contracts" }, { "path": "ts/packages/server" }]
+  "references": [{ "path": "ts/packages/contracts" }, { "path": "ts/packages/server" }, { "path": "ts/packages/docusaurus-plugin" }]
 }

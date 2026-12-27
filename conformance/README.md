@@ -46,3 +46,10 @@ declare, as some startup vectors use, answers `{}`.
 | `synthetic_wait` | Returns `{"waitedMs": ms}` after `ms` milliseconds, and stops when cancelled |
 | `synthetic_slow` | Never returns, and stops when cancelled |
 | `synthetic_fail` | `throw`: fails with a message holding `private detail`. `not_found`: fails with that code. `bad_output`: returns `{"text": 1}`. `too_large`: returns a `text` of 2000 characters |
+
+## The content fixture
+
+[`content/site`](content/site) is a synthetic Docusaurus site with drafts, unlisted, `noindex`,
+private, MDX and translated pages. [`content/plugin.test.ts`](content/plugin.test.ts) builds it twice
+and checks that both builds give the same bundle, that the bundle passes the reader checks and that no
+`FIXTURE-` marker or local path is in it. `npm run build` must run first.

@@ -4,7 +4,8 @@ Shared MCP tool contract, content bundle format and server packages for SubZeroD
 
 **Status:** the contract is drafted, the TypeScript contracts package checks the schema profile and
 computes the contract digest, the TypeScript server serves tools over HTTP, and conformance cases run
-against it. The content bundle format is drafted, with vectors, and nothing writes or reads it yet.
+against it. The content bundle format is drafted, with vectors. A
+Docusaurus plugin writes it, and nothing reads it yet.
 In .NET there is only a test that computes the digest vectors. There is no client or .NET package yet,
 and nothing is published.
 
@@ -15,6 +16,7 @@ and nothing is published.
 | [`contract`](contract/README.md) | Schemas, spec and vectors |
 | `ts/packages/contracts` | `@subzerodevelopment/mcp-contracts` |
 | `ts/packages/server` | `@subzerodevelopment/mcp-server` |
+| [`ts/packages/docusaurus-plugin`](ts/packages/docusaurus-plugin/README.md) | `@subzerodevelopment/docusaurus-plugin-mcp-content` |
 | [`conformance`](conformance/README.md) | Cases run over HTTP, their TypeScript host and synthetic tools |
 | `dotnet` | The .NET digest-vector test |
 | `scripts` | Repository checks |

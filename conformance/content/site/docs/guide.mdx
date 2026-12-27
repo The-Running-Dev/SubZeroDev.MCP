@@ -1,0 +1,36 @@
+---
+title: Guide
+slug: /moved/here
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import ThemedImage from '@theme/ThemedImage';
+
+export const Greeting = () => <span>Hello from a component.</span>;
+
+# Guide
+
+<Greeting />
+
+<ThemedImage alt="Diagram" sources={{light: 'light.png', dark: 'dark.png'}} />
+
+{/* FIXTURE-MDX-COMMENT */}
+
+<script type="application/json">{'{"marker": "FIXTURE-SCRIPT"}'}</script>
+
+## Tabs
+
+<Tabs>
+  <TabItem value="one" label="One" default>Shown tab.</TabItem>
+  <TabItem value="two" label="Two">Hidden tab.</TabItem>
+</Tabs>
+
+## Details
+
+<details>
+  <summary>More</summary>
+
+Folded away.
+
+</details>

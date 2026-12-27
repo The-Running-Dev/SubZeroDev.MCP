@@ -1,0 +1,33 @@
+{
+  "name": "@subzerodevelopment/docusaurus-plugin-mcp-content",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Writes a Docusaurus site's public content as a SubZeroDev MCP content bundle.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@subzerodevelopment/mcp-contracts": "0.0.0",
+    "parse5": "8.1.1"
+  },
+  "peerDependencies": {
+    "@docusaurus/core": "^3.10.0"
+  },
+  "devDependencies": {
+    "@docusaurus/core": "3.10.1",
+    "@docusaurus/preset-classic": "3.10.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
