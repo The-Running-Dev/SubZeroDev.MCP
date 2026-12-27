@@ -33,8 +33,8 @@
         }
       }
     ],
-    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\"}]",
-    "digest": "sha256:3f775a3b6a405b59f7ea230820f7676d5879c4335a706a01e20304eef653597e"
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":false}]",
+    "digest": "sha256:b780cb9cbf3941b37091abbb8902c6fd2cc1b327cc5700b5c51620d2dafaa8f4"
   },
   {
     "name": "two tools",
@@ -88,8 +88,8 @@
         }
       }
     ],
-    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\"},{\"description\":\"Tool beta\",\"effect\":\"write\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"beta\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"beta\"}]",
-    "digest": "sha256:de40828a7f8444a8881a42862b31d2f1f5185f55db2d87cec8b072e50fe53ae2"
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":false},{\"description\":\"Tool beta\",\"effect\":\"write\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"beta\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"beta\",\"untrusted\":false}]",
+    "digest": "sha256:726b881dec65d05c6d396df0035e3c818dc3027ed59f241f1661d01c72900daf"
   },
   {
     "name": "two tools, declared in the other order",
@@ -143,8 +143,8 @@
         }
       }
     ],
-    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\"},{\"description\":\"Tool beta\",\"effect\":\"write\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"beta\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"beta\"}]",
-    "digest": "sha256:de40828a7f8444a8881a42862b31d2f1f5185f55db2d87cec8b072e50fe53ae2"
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":false},{\"description\":\"Tool beta\",\"effect\":\"write\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"beta\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"beta\",\"untrusted\":false}]",
+    "digest": "sha256:726b881dec65d05c6d396df0035e3c818dc3027ed59f241f1661d01c72900daf"
   },
   {
     "name": "two tools, other permission and limits",
@@ -190,6 +190,37 @@
         "effect": "write",
         "permission": "fixture.read",
         "output": {
+          "untrusted": false
+        },
+        "limits": {
+          "timeoutMs": 5000,
+          "maxResultBytes": 65536
+        }
+      }
+    ],
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":false},{\"description\":\"Tool beta\",\"effect\":\"write\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"beta\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"beta\",\"untrusted\":false}]",
+    "digest": "sha256:726b881dec65d05c6d396df0035e3c818dc3027ed59f241f1661d01c72900daf"
+  },
+  {
+    "name": "one tool, results untrusted",
+    "tools": [
+      {
+        "name": "alpha",
+        "title": "alpha",
+        "description": "Tool alpha",
+        "inputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {}
+        },
+        "effect": "read",
+        "permission": "fixture.read",
+        "output": {
           "untrusted": true
         },
         "limits": {
@@ -198,8 +229,8 @@
         }
       }
     ],
-    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\"},{\"description\":\"Tool beta\",\"effect\":\"write\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"beta\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"beta\"}]",
-    "digest": "sha256:de40828a7f8444a8881a42862b31d2f1f5185f55db2d87cec8b072e50fe53ae2"
+    "canonical": "[{\"description\":\"Tool alpha\",\"effect\":\"read\",\"inputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"name\":\"alpha\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"alpha\",\"untrusted\":true}]",
+    "digest": "sha256:5fad9407b35ed5937d05a011b74e735289a9dbe2d0669d0ca72cb737da6ac6ce"
   },
   {
     "name": "awkward keys, numbers and astral characters",
@@ -255,7 +286,7 @@
         }
       }
     ],
-    "canonical": "[{\"description\":\"astral 😀\",\"effect\":\"read\",\"inputSchema\":{\"properties\":{\"10\":{\"default\":{\"10\":1e-7,\"9\":100000000000000000000,\"__proto__\":1},\"maximum\":1e+21,\"type\":\"number\"},\"2\":{\"default\":\"😀\",\"type\":\"string\"},\"9\":{\"const\":0,\"type\":\"number\"},\"😀\":{\"type\":\"string\"},\"דּ\":{\"type\":\"string\"}},\"required\":[\"9\"],\"type\":\"object\"},\"name\":\"gamma\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"gamma\"}]",
-    "digest": "sha256:d0836a0e96691a100d5391e4540c4f825bb3ec8a82520e3c162cafc3d75fd696"
+    "canonical": "[{\"description\":\"astral 😀\",\"effect\":\"read\",\"inputSchema\":{\"properties\":{\"10\":{\"default\":{\"10\":1e-7,\"9\":100000000000000000000,\"__proto__\":1},\"maximum\":1e+21,\"type\":\"number\"},\"2\":{\"default\":\"😀\",\"type\":\"string\"},\"9\":{\"const\":0,\"type\":\"number\"},\"😀\":{\"type\":\"string\"},\"דּ\":{\"type\":\"string\"}},\"required\":[\"9\"],\"type\":\"object\"},\"name\":\"gamma\",\"outputSchema\":{\"additionalProperties\":false,\"properties\":{},\"type\":\"object\"},\"title\":\"gamma\",\"untrusted\":false}]",
+    "digest": "sha256:5296673e470344d483a8f0c27f985b0ae1ae66f4c2cb859bcfd9b9f91eeeaaf5"
   }
 ]

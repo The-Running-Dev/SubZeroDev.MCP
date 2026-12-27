@@ -85,13 +85,14 @@ test('digest vectors', () => {
     assert.ok(schema('provider')(descriptor), `${item.name}: ${ajv.errorsText(schema('provider').errors)}`);
     const visible = [...item.tools]
       .sort((a, b) => (a.name < b.name ? -1 : 1))
-      .map(({ name, title, description, inputSchema, outputSchema, effect }) => ({
+      .map(({ name, title, description, inputSchema, outputSchema, effect, output }) => ({
         name,
         title,
         description,
         inputSchema,
         outputSchema,
         effect,
+        untrusted: (output as { untrusted: boolean }).untrusted,
       }));
     assert.equal(canonical(visible), item.canonical, item.name);
     const digest = createHash('sha256').update(item.canonical, 'utf8').digest('hex');

@@ -59,6 +59,9 @@ holding the same value as JSON. A result that fails `outputSchema` becomes `inte
 `tools/list` sets `readOnlyHint` to `true` for `effect: "read"` and `false` for `effect: "write"`.
 Annotations are hints. They are never authorization.
 
+`tools/list` also sets `_meta["subzerodev/untrusted"]` on every tool to its `output.untrusted`, `true`
+or `false`. A client treats the results of a tool as untrusted unless that member is `false`.
+
 ## Errors
 
 A tool error sets `isError: true` and carries one text block: the JSON of
