@@ -1,7 +1,14 @@
 # Docusaurus content plugin
 
-Writes a site's public content as a [content bundle](../../../contract/spec/content-bundle.md) to
+Writes a site's public content as a [content bundle](https://github.com/The-Running-Dev/SubZeroDev.Mcp/blob/main/contract/spec/content-bundle.md) to
 `mcp-content/v1/` in the build output, one bundle for each locale.
+
+```sh
+npm install @subzerodevelopment/docusaurus-plugin-mcp-content
+```
+
+Needs Docusaurus 3.10 or later and Node 22 or later. Versions below 1.0.0 may change in breaking
+ways between minor releases.
 
 ```js
 plugins: [['@subzerodevelopment/docusaurus-plugin-mcp-content', { sourceId: 'docs' }]],

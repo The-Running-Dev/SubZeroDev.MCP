@@ -1,9 +1,17 @@
 {
   "name": "@subzerodevelopment/docusaurus-plugin-mcp-content",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Writes a Docusaurus site's public content as a SubZeroDev MCP content bundle.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/The-Running-Dev/SubZeroDev.Mcp.git",
+    "directory": "ts/packages/docusaurus-plugin"
+  },
+  "homepage": "https://github.com/The-Running-Dev/SubZeroDev.Mcp/tree/main/ts/packages/docusaurus-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/The-Running-Dev/SubZeroDev.Mcp/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -17,8 +25,14 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -b --force"
+  },
   "dependencies": {
-    "@subzerodevelopment/mcp-contracts": "0.0.0",
+    "@subzerodevelopment/mcp-contracts": "0.1.0",
     "parse5": "8.1.1"
   },
   "peerDependencies": {
