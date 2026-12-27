@@ -17,15 +17,16 @@
   "properties": {
     "formatVersion": { "const": "1.0" },
     "sourceId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}(?![\\s\\S])" },
-    "siteUrl": { "type": "string", "pattern": "^https?://[^\\x00-\\x20\\x7f/?#@\\\\]+(?![\\s\\S])" },
+    "siteUrl": { "type": "string", "maxLength": 2048, "pattern": "^https?://[^\\x00-\\x20\\x7f/?#@\\\\]+(?![\\s\\S])" },
     "baseUrl": {
       "type": "string",
+      "maxLength": 512,
       "pattern": "^/([^\\x00-\\x20\\x7f?#\\\\]*/)?(?![\\s\\S])",
       "not": { "type": "string", "pattern": "/(\\.|%2[Ee]){1,2}(?![^/?#])" }
     },
     "locale": { "$ref": "#/$defs/language" },
     "snapshotId": { "$ref": "#/$defs/digest" },
-    "documents": { "type": "array", "items": { "$ref": "#/$defs/document" } },
+    "documents": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/document" } },
     "build": {
       "type": "object",
       "additionalProperties": false,
@@ -42,7 +43,7 @@
   },
   "$defs": {
     "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])" },
-    "language": { "type": "string", "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*(?![\\s\\S])" },
+    "language": { "type": "string", "maxLength": 64, "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*(?![\\s\\S])" },
     "document": {
       "type": "object",
       "additionalProperties": false,
@@ -67,18 +68,24 @@
         },
         "revisionId": { "$ref": "#/$defs/digest" },
         "collection": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}(?![\\s\\S])" },
-        "title": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 512 },
         "canonicalUrl": {
           "type": "string",
+          "maxLength": 2048,
           "pattern": "^https?://[^\\x00-\\x20\\x7f\\\\]+(?![\\s\\S])",
           "not": { "type": "string", "pattern": "/(\\.|%2[Ee]){1,2}(?![^/?#])" }
         },
         "language": { "$ref": "#/$defs/language" },
-        "tags": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "tags": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 128 }
+        },
         "state": { "const": "published" },
         "visibility": { "const": "public" },
         "completeness": { "enum": ["complete", "partial"] },
-        "sizeBytes": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+        "sizeBytes": { "type": "integer", "minimum": 1, "maximum": 4194304 }
       }
     }
   }

@@ -1,4 +1,5 @@
 // Builds the fixture site twice and reads the bundles back as a reader of the format would.
+import { bm25Search, readBundle } from '@subzerodevelopment/mcp-content';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -47,7 +48,7 @@ function open(files: Map<string, string>) {
   return { manifest, get };
 }
 
-test('the fixture site gives the same bundle twice, holding only public content', (t) => {
+test('the fixture site gives the same bundle twice, holding only public content', async (t) => {
   const temporary = mkdtempSync(join(tmpdir(), 'mcp-site-'));
   t.after(() => rmSync(temporary, { recursive: true, force: true }));
   const [first, second] = [join(temporary, 'first'), join(temporary, 'second')];
@@ -134,6 +135,15 @@ test('the fixture site gives the same bundle twice, holding only public content'
     about.sections.map((s: { text: string; links: unknown[] }) => [s.text, s.links]),
     [['A listed page.', []], ['One body.', []]],
   );
+
+  // The content package reads what the plugin wrote, and searches it.
+  const files = bundle(first);
+  const read = await readBundle(async (path) => {
+    const text = files.get(path);
+    return text === undefined ? undefined : Buffer.from(text);
+  });
+  assert.equal(read.snapshotId, manifest.snapshotId);
+  assert.equal(bm25Search([read], 'folded away')[0]!.documentId, 'docs/guide');
 
   const french = open(bundle(join(first, 'fr')));
   assert.equal(french.manifest.locale, 'fr');

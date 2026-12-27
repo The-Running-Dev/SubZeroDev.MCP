@@ -1,0 +1,193 @@
+{
+  "tokens": [
+    {
+      "name": "words and numbers",
+      "text": "Read the BROWSER-pane guide, v2.1!",
+      "tokens": [
+        "read",
+        "the",
+        "browser",
+        "pane",
+        "guide",
+        "v2",
+        "1"
+      ]
+    },
+    {
+      "name": "compatibility forms",
+      "text": "ＦＵＬＬ ﬁle ①",
+      "tokens": [
+        "full",
+        "file",
+        "1"
+      ]
+    },
+    {
+      "name": "combining marks",
+      "text": "Café café",
+      "tokens": [
+        "café",
+        "café"
+      ]
+    },
+    {
+      "name": "greek capitals",
+      "text": "ΟΔΟΣ",
+      "tokens": [
+        "οδος"
+      ]
+    },
+    {
+      "name": "han is one character a token",
+      "text": "検索する MCP",
+      "tokens": [
+        "検",
+        "索",
+        "す",
+        "る",
+        "mcp"
+      ]
+    },
+    {
+      "name": "katakana and its long mark",
+      "text": "サーバー",
+      "tokens": [
+        "サ",
+        "ー",
+        "バ",
+        "ー"
+      ]
+    },
+    {
+      "name": "symbols only",
+      "text": "— … => 🙂",
+      "tokens": []
+    },
+    {
+      "name": "a long run is split",
+      "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "tokens": [
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "x"
+      ]
+    },
+    {
+      "name": "a long run of marks is cut",
+      "text": "q̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣",
+      "tokens": [
+        "q̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣̣"
+      ]
+    }
+  ],
+  "ranking": {
+    "sources": [
+      {
+        "sourceId": "alpha",
+        "documents": [
+          {
+            "id": "docs/install",
+            "title": "Install",
+            "sections": [
+              {
+                "headingPath": [
+                  "Install"
+                ],
+                "text": "Install the server."
+              }
+            ]
+          },
+          {
+            "id": "docs/server",
+            "title": "Server",
+            "sections": [
+              {
+                "headingPath": [
+                  "Server"
+                ],
+                "text": "The server answers requests."
+              },
+              {
+                "headingPath": [
+                  "Server",
+                  "Logs"
+                ],
+                "text": "Logs hold no content."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceId": "beta",
+        "documents": [
+          {
+            "id": "docs/install",
+            "title": "Install",
+            "sections": [
+              {
+                "headingPath": [
+                  "Install"
+                ],
+                "text": "Install the server."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "name": "a tie is broken by source",
+        "query": "install",
+        "hits": [
+          "alpha docs/install 0",
+          "beta docs/install 0"
+        ]
+      },
+      {
+        "name": "the title counts in every section of a document",
+        "query": "server",
+        "hits": [
+          "alpha docs/server 0",
+          "alpha docs/install 0",
+          "beta docs/install 0",
+          "alpha docs/server 1"
+        ]
+      },
+      {
+        "name": "a heading",
+        "query": "logs",
+        "hits": [
+          "alpha docs/server 1"
+        ]
+      },
+      {
+        "name": "a repeated word counts once",
+        "query": "logs LOGS",
+        "hits": [
+          "alpha docs/server 1"
+        ]
+      },
+      {
+        "name": "another form of a word",
+        "query": "requested",
+        "hits": []
+      },
+      {
+        "name": "the 64th distinct token of a query counts",
+        "query": "q0 q1 q2 q3 q4 q5 q6 q7 q8 q9 q10 q11 q12 q13 q14 q15 q16 q17 q18 q19 q20 q21 q22 q23 q24 q25 q26 q27 q28 q29 q30 q31 q32 q33 q34 q35 q36 q37 q38 q39 q40 q41 q42 q43 q44 q45 q46 q47 q48 q49 q50 q51 q52 q53 q54 q55 q56 q57 q58 q59 q60 q61 q62 q0 server",
+        "hits": [
+          "alpha docs/server 0",
+          "alpha docs/install 0",
+          "beta docs/install 0",
+          "alpha docs/server 1"
+        ]
+      },
+      {
+        "name": "the 65th does not",
+        "query": "q0 q1 q2 q3 q4 q5 q6 q7 q8 q9 q10 q11 q12 q13 q14 q15 q16 q17 q18 q19 q20 q21 q22 q23 q24 q25 q26 q27 q28 q29 q30 q31 q32 q33 q34 q35 q36 q37 q38 q39 q40 q41 q42 q43 q44 q45 q46 q47 q48 q49 q50 q51 q52 q53 q54 q55 q56 q57 q58 q59 q60 q61 q62 q63 server",
+        "hits": []
+      }
+    ]
+  }
+}

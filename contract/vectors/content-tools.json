@@ -1,0 +1,626 @@
+{
+  "contractVersion": "1.0",
+  "provider": {
+    "id": "content",
+    "title": "Published content"
+  },
+  "tools": [
+    {
+      "name": "content_sources",
+      "title": "List content sources",
+      "description": "Lists the published sites that can be read, with their active snapshot and freshness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string"
+                },
+                "available": {
+                  "type": "boolean"
+                },
+                "snapshotId": {
+                  "type": "string"
+                },
+                "siteUrl": {
+                  "type": "string"
+                },
+                "baseUrl": {
+                  "type": "string"
+                },
+                "locale": {
+                  "type": "string"
+                },
+                "documentCount": {
+                  "type": "integer"
+                },
+                "verifiedAt": {
+                  "type": "string"
+                },
+                "stale": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sourceId",
+                "available"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "sources"
+        ],
+        "additionalProperties": false
+      },
+      "effect": "read",
+      "permission": "content:read",
+      "output": {
+        "untrusted": true
+      },
+      "limits": {
+        "timeoutMs": 5000,
+        "maxResultBytes": 65536
+      }
+    },
+    {
+      "name": "content_list",
+      "title": "List documents",
+      "description": "Lists published documents, optionally by source, collection or tag.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "collection": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string"
+                },
+                "documentId": {
+                  "type": "string"
+                },
+                "revisionId": {
+                  "type": "string"
+                },
+                "snapshotId": {
+                  "type": "string"
+                },
+                "canonicalUrl": {
+                  "type": "string"
+                },
+                "verifiedAt": {
+                  "type": "string"
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "truncated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "collection": {
+                  "type": "string"
+                },
+                "language": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "completeness": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "partial"
+                  ]
+                },
+                "sizeBytes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "sourceId",
+                "documentId",
+                "revisionId",
+                "snapshotId",
+                "canonicalUrl",
+                "verifiedAt",
+                "stale",
+                "truncated",
+                "title",
+                "collection",
+                "language",
+                "tags",
+                "completeness",
+                "sizeBytes"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "documents"
+        ],
+        "additionalProperties": false
+      },
+      "effect": "read",
+      "permission": "content:read",
+      "output": {
+        "untrusted": true
+      },
+      "limits": {
+        "timeoutMs": 5000,
+        "maxResultBytes": 65536
+      }
+    },
+    {
+      "name": "content_search",
+      "title": "Search published content",
+      "description": "Searches the sections of published documents by words and returns excerpts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "collection": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 10
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "hits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": {
+                  "type": "string"
+                },
+                "documentId": {
+                  "type": "string"
+                },
+                "revisionId": {
+                  "type": "string"
+                },
+                "snapshotId": {
+                  "type": "string"
+                },
+                "canonicalUrl": {
+                  "type": "string"
+                },
+                "verifiedAt": {
+                  "type": "string"
+                },
+                "stale": {
+                  "type": "boolean"
+                },
+                "truncated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "anchor": {
+                  "type": "string"
+                },
+                "headingPath": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "level": {
+                  "type": "integer"
+                },
+                "excerpt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sourceId",
+                "documentId",
+                "revisionId",
+                "snapshotId",
+                "canonicalUrl",
+                "verifiedAt",
+                "stale",
+                "truncated",
+                "title",
+                "headingPath",
+                "level",
+                "excerpt"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "hits"
+        ],
+        "additionalProperties": false
+      },
+      "effect": "read",
+      "permission": "content:read",
+      "output": {
+        "untrusted": true
+      },
+      "limits": {
+        "timeoutMs": 5000,
+        "maxResultBytes": 65536
+      }
+    },
+    {
+      "name": "content_sections",
+      "title": "Outline a document",
+      "description": "Lists the sections of one published document.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "document": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 71
+          }
+        },
+        "required": [
+          "source",
+          "document"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "documentId": {
+            "type": "string"
+          },
+          "revisionId": {
+            "type": "string"
+          },
+          "snapshotId": {
+            "type": "string"
+          },
+          "canonicalUrl": {
+            "type": "string"
+          },
+          "verifiedAt": {
+            "type": "string"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial"
+            ]
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "anchor": {
+                  "type": "string"
+                },
+                "headingPath": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "level": {
+                  "type": "integer"
+                },
+                "length": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "headingPath",
+                "level",
+                "length"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "sourceId",
+          "documentId",
+          "revisionId",
+          "snapshotId",
+          "canonicalUrl",
+          "verifiedAt",
+          "stale",
+          "truncated",
+          "title",
+          "completeness",
+          "sections"
+        ],
+        "additionalProperties": false
+      },
+      "effect": "read",
+      "permission": "content:read",
+      "output": {
+        "untrusted": true
+      },
+      "limits": {
+        "timeoutMs": 5000,
+        "maxResultBytes": 65536
+      }
+    },
+    {
+      "name": "content_get",
+      "title": "Read a document",
+      "description": "Returns the text of one published document, or of some of its sections, a page at a time.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "document": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 71
+          },
+          "anchors": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "source",
+          "document"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          },
+          "documentId": {
+            "type": "string"
+          },
+          "revisionId": {
+            "type": "string"
+          },
+          "snapshotId": {
+            "type": "string"
+          },
+          "canonicalUrl": {
+            "type": "string"
+          },
+          "verifiedAt": {
+            "type": "string"
+          },
+          "stale": {
+            "type": "boolean"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "completeness": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "partial"
+            ]
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "anchor": {
+                  "type": "string"
+                },
+                "headingPath": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "level": {
+                  "type": "integer"
+                },
+                "continued": {
+                  "type": "boolean"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "links": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "url"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "headingPath",
+                "level",
+                "continued",
+                "text",
+                "links"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextCursor": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sourceId",
+          "documentId",
+          "revisionId",
+          "snapshotId",
+          "canonicalUrl",
+          "verifiedAt",
+          "stale",
+          "truncated",
+          "title",
+          "completeness",
+          "sections"
+        ],
+        "additionalProperties": false
+      },
+      "effect": "read",
+      "permission": "content:read",
+      "output": {
+        "untrusted": true
+      },
+      "limits": {
+        "timeoutMs": 5000,
+        "maxResultBytes": 65536
+      }
+    }
+  ]
+}

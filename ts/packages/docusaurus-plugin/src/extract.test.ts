@@ -96,3 +96,14 @@ test('a tab without its panel marks the page partial', () => {
   assert.equal(tabs('<div role="tabpanel">A</div>').partial, true);
   assert.equal(tabs('<div role="tabpanel">A</div><div role="tabpanel" hidden>B</div>').partial, false);
 });
+
+test('what is longer than the format allows is cut or left out', () => {
+  const long = 'é'.repeat(600);
+  const found = sections(
+    `<h1>T</h1><p><a href="/${'a'.repeat(2048)}">gone</a> <a href="/b">${long}</a></p>` +
+      `<h2 id="${'a'.repeat(513)}">No anchor</h2><h2 id="x">${long}</h2>`,
+  );
+  assert.deepEqual(found.map((s) => s.anchor), [null, 'x']);
+  assert.deepEqual(found[0]!.links, [{ text: 'é'.repeat(512), url: 'https://example.test/b' }]);
+  assert.equal(found[1]!.headingPath.at(-1), 'é'.repeat(512));
+});

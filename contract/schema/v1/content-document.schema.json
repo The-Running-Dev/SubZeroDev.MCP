@@ -15,8 +15,13 @@
       "additionalProperties": false,
       "required": ["anchor", "headingPath", "level", "text", "links", "codeBlocks"],
       "properties": {
-        "anchor": { "type": ["string", "null"], "minLength": 1 },
-        "headingPath": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "anchor": { "type": ["string", "null"], "minLength": 1, "maxLength": 512 },
+        "headingPath": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1, "maxLength": 512 }
+        },
         "level": { "type": "integer", "minimum": 1, "maximum": 6 },
         "text": { "type": "string", "pattern": "^[^\\r]*(?![\\s\\S])" },
         "links": {
@@ -26,9 +31,10 @@
             "additionalProperties": false,
             "required": ["text", "url"],
             "properties": {
-              "text": { "type": "string" },
+              "text": { "type": "string", "maxLength": 512 },
               "url": {
                 "type": "string",
+                "maxLength": 2048,
                 "pattern": "^(https?://[^\\x00-\\x20\\x7f/?#\\\\]+([/?#][^\\x00-\\x20\\x7f]*)?|mailto:[^\\x00-\\x20\\x7f]+)(?![\\s\\S])"
               }
             }

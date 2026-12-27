@@ -67,7 +67,8 @@ const canonicalFile = (file: File): unknown => {
 // The reader checks of spec/content-bundle.md, in its order.
 export const bundleError = ({ manifest: text, documents: files }: Bundle): string | null => {
   const manifest = canonicalFile(text) as Manifest;
-  const valid = manifest !== undefined && schema('content-manifest')(manifest) === true;
+  const valid =
+    manifest !== undefined && bytes(text).length <= 8 * 1024 * 1024 && schema('content-manifest')(manifest) === true;
   const documents = valid ? manifest.documents : [];
   const ids = documents.map((item) => item.documentId);
   const hex = (revisionId: string) => revisionId.slice('sha256:'.length);
@@ -75,6 +76,7 @@ export const bundleError = ({ manifest: text, documents: files }: Bundle): strin
     documents.map((item) => canonicalFile(files[hex(item.revisionId)]!) as { sections: Section[] });
   const checks: [string, () => boolean][] = [
     ['manifest_invalid', () => !valid],
+    ['bundle_too_large', () => documents.reduce((sum, d) => sum + d.sizeBytes, 0) > 64 * 1024 * 1024],
     ['document_order', () => ids.some((id, at) => at > 0 && ids[at - 1]! > id)],
     ['duplicate_document', () => duplicates(ids)],
     ['document_id_collection', () => documents.some((d) => !d.documentId.startsWith(`${d.collection}/`))],
@@ -104,6 +106,7 @@ export const bundleError = ({ manifest: text, documents: files }: Bundle): strin
           return anchors.lastIndexOf(null) > 0 || duplicates(anchors.filter((anchor) => anchor !== null));
         }),
     ],
+    ['too_many_sections', () => read().reduce((sum, file) => sum + file.sections.length, 0) > 100_000],
   ];
   const documented = readFileSync(new URL('spec/content-bundle.md', contract), 'utf8');
   assert.deepEqual(
