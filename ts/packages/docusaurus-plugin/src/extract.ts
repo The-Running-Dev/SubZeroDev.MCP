@@ -63,6 +63,9 @@ function find(node: Node, matches: (element: Element) => boolean): Element | und
 const formula = (element: Element) =>
   classes(element).includes('katex') ? find(element, (item) => item.tagName === 'annotation') : undefined;
 
+// A heading or a link's text longer than the format allows is cut, never inside a character.
+const clip = (text: string) => (text.length > 512 ? [...text].slice(0, 512).join('') : text);
+
 // The text of a subtree as one line, for headings and link labels.
 function label(node: Node): string {
   const read = (item: Node): string => {
@@ -145,13 +148,17 @@ function sectionsOf(root: Element, title: string, base: string): Section[] {
     const href = attribute(element, 'href');
     if (href === undefined || !URL.canParse(href, base)) return;
     const url = new URL(href, base).href;
-    if (linkUrl.test(url)) current.section.links.push({ text: label(element), url });
+    // A longer address than the format allows is left out: cut, it would lead elsewhere.
+    if (url.length <= 2048 && linkUrl.test(url)) {
+      current.section.links.push({ text: clip(label(element)), url });
+    }
   };
 
   // Starts a section at a heading. Returns false for a heading that stays part of the current one.
   const heading = (element: Element, level: number): boolean => {
-    const text = label(element);
-    const anchor = attribute(element, 'id') || null;
+    const text = clip(label(element));
+    const id = attribute(element, 'id') || null;
+    const anchor = id !== null && [...id].length > 512 ? null : id;
     // The page's own heading names the section its introduction is in.
     const own = first && level === 1 && !current.writer.value && !current.section.links.length;
     if (!text || (!own && (anchor === null || anchors.has(anchor)))) return false;

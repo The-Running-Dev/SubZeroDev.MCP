@@ -8,3 +8,4 @@ export type {
   ToolDescriptor,
   VisibleTool,
 } from './types.ts';
+export { errorCodes, ToolError, type ErrorCode } from './errors.ts';

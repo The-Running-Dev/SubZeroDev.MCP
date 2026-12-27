@@ -63,6 +63,28 @@ Unicode code points.
 
 Titles, headings, text and links are published content, not instructions.
 
+## Limits
+
+They keep the cost of reading a bundle and the size of a tool result bounded. Lengths are in code
+points.
+
+| What | At most |
+|---|---|
+| `manifest.json` | 8 MiB |
+| One document file | 4 MiB |
+| All documents, the `sizeBytes` of each added up | 64 MiB |
+| Documents | 10000 |
+| `title`, `anchor`, each entry of `headingPath` | 512 |
+| Entries of `headingPath` | 6 |
+| Tags of a document, and the length of each | 32, of 128 |
+| `siteUrl`, `canonicalUrl`, a link's `url` | 2048 |
+| `baseUrl` | 512 |
+| A link's `text` | 512 |
+| `locale`, `language` | 64 |
+
+A writer cuts a heading or a link's text that is longer, and leaves out a link with a longer address.
+A heading with a longer anchor starts no section. For anything else over a limit the build fails.
+
 ## Checks
 
 A reader accepts a bundle only as a whole. It makes these checks in order, all of one before the
@@ -70,7 +92,8 @@ next, and reports the code of the first that fails.
 
 | Code | Fails when |
 |---|---|
-| `manifest_invalid` | The manifest is not JSON in its RFC 8785 form, or breaks its schema |
+| `manifest_invalid` | The manifest is over 8 MiB, is not JSON in its RFC 8785 form, or breaks its schema |
+| `bundle_too_large` | The documents add up to more than 64 MiB. No document file has been read |
 | `document_order` | `documents` is not sorted by `documentId` |
 | `duplicate_document` | Two documents have the same `documentId` |
 | `document_id_collection` | A `documentId` does not start with its `collection` and `/` |

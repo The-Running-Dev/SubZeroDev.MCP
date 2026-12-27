@@ -15,5 +15,7 @@ The language-neutral contract that every implementation in this repository confo
 - [Requests, results and errors](spec/requests.md)
 - [Configuration and startup](spec/configuration.md)
 - [Content bundle](spec/content-bundle.md)
+- [Content search](spec/search.md)
+- [Content tools](spec/content-tools.md)
 
 `npm test` checks the schemas and vectors against each other.
