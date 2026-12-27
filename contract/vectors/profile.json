@@ -19,5 +19,13 @@
   { "name": "tuple items", "schema": {"type":"array","items":[{"type":"string"}]}, "valid": false },
   { "name": "boolean subschema", "schema": {"type":"object","properties":{"a":true}}, "valid": false },
   { "name": "refused keyword below a property", "schema": {"type":"object","properties":{"a":{"type":"string","pattern":"x"}}}, "valid": false },
-  { "name": "refused keyword below items", "schema": {"type":"array","items":{"$ref":"#"}}, "valid": false }
+  { "name": "refused keyword below items", "schema": {"type":"array","items":{"$ref":"#"}}, "valid": false },
+  { "name": "empty enum", "schema": {"enum":[]}, "valid": false },
+  { "name": "repeated enum value", "schema": {"enum":[1,1]}, "valid": false },
+  { "name": "repeated required name", "schema": {"type":"object","required":["a","a"]}, "valid": false },
+  { "name": "negative count", "schema": {"type":"string","minLength":-1}, "valid": false },
+  { "name": "fractional count", "schema": {"type":"array","maxItems":1.5}, "valid": false },
+  { "name": "bound that is not a number", "schema": {"type":"number","minimum":"0"}, "valid": false },
+  { "name": "unknown type", "schema": {"type":"date"}, "valid": false },
+  { "name": "description that is not text", "schema": {"description":1}, "valid": false }
 ]
