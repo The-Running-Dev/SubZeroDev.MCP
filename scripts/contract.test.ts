@@ -56,13 +56,24 @@ const integersInRange = (node: SchemaNode, value: unknown): boolean => {
   );
 };
 
+// Whether a parsed value has an RFC 8785 form.
+const wellFormed = (value: unknown): boolean => {
+  if (typeof value === 'string') return !/\p{Surrogate}/u.test(value);
+  if (typeof value === 'number') return Number.isFinite(value);
+  if (value === null || typeof value !== 'object') return true;
+  return Object.entries(value).every(([key, item]) => wellFormed(key) && wellFormed(item));
+};
+
 test('validation vectors', () => {
   const plain = new Ajv2020({ strict: false, ownProperties: true });
   type Case = { name: string; schema: SchemaNode; instance: unknown; valid: boolean };
   for (const item of vectors<Case>('validation')) {
     assert.ok(schema('profile')(item.schema), `${item.name}: schema outside the profile`);
     const validate = plain.compile(item.schema as AnySchema);
-    const valid = validate(item.instance) === true && integersInRange(item.schema, item.instance);
+    const valid =
+      wellFormed(item.instance) &&
+      validate(item.instance) === true &&
+      integersInRange(item.schema, item.instance);
     assert.equal(valid, item.valid, item.name);
   }
 });
@@ -121,11 +132,6 @@ type Endpoint = {
 };
 type Setup = { config: { endpoints: Endpoint[] }; providers: Provider[]; handlers: string[] };
 
-const wellFormed = (value: unknown): boolean => {
-  if (typeof value === 'string') return !/\p{Surrogate}/u.test(value);
-  if (value === null || typeof value !== 'object') return true;
-  return Object.entries(value).every(([key, item]) => wellFormed(key) && wellFormed(item));
-};
 const duplicates = (values: string[]) => new Set(values).size !== values.length;
 
 // The startup checks of spec/configuration.md, in its order.

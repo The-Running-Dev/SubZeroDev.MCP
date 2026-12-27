@@ -18,5 +18,7 @@ Validation follows JSON Schema, with these points stated because implementations
 - `__proto__`, `constructor` and `toString` are ordinary member names in a value being checked.
   A schema may not declare `__proto__` under `properties`, because validators disagree about it there.
 - `default` documents a value. Nothing applies it.
+- A value with no RFC 8785 form is invalid: a number outside the range of a double, or a string or
+  member name with a lone surrogate.
 
 `vectors/profile.json` lists accepted and refused schemas; `vectors/validation.json` lists instances.

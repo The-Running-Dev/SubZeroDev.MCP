@@ -29,5 +29,7 @@
   { "name": "integer at 2^53-1", "schema": {"type":"integer"}, "instance": 9007199254740991, "valid": true },
   { "name": "integer at 2^53 refused", "schema": {"type":"integer"}, "instance": 9007199254740992, "valid": false },
   { "name": "integer at -2^53 refused", "schema": {"type":"integer"}, "instance": -9007199254740992, "valid": false },
-  { "name": "nested integer out of range refused", "schema": {"type":"object","properties":{"a":{"type":"array","items":{"type":"integer"}}}}, "instance": {"a":[9007199254740992]}, "valid": false }
+  { "name": "nested integer out of range refused", "schema": {"type":"object","properties":{"a":{"type":"array","items":{"type":"integer"}}}}, "instance": {"a":[9007199254740992]}, "valid": false },
+  { "name": "number outside the double range refused", "schema": {"type":"number"}, "instance": 1e400, "valid": false },
+  { "name": "lone surrogate refused", "schema": {"type":"string"}, "instance": "\ud800", "valid": false }
 ]
