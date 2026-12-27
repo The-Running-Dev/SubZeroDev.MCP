@@ -29,7 +29,7 @@
     "access": "public"
   },
   "scripts": {
-    "prepack": "tsc -b --force"
+    "prepack": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -b --force"
   },
   "dependencies": {
     "@subzerodevelopment/mcp-contracts": "0.1.0",

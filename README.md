@@ -69,4 +69,5 @@ npm publish -w ts/packages/docusaurus-plugin
 ```
 
 A published version cannot be replaced, so raise `version` in both packages, and in the packages
-that depend on them, before publishing again.
+that depend on them, before publishing again. After the first publish, correct the status at the top
+of this file.
