@@ -32,7 +32,7 @@ starts. The first failure gives the code.
 | `duplicate_endpoint` | Two endpoints share an `id` or a `path` |
 | `permission_missing` | A tool object has no `permission` member |
 | `schema_outside_profile` | A tool has a schema member that leaves the [profile](schema-profile.md) or whose root is not `type: "object"` |
-| `descriptor_invalid` | A descriptor does not match its schema in any other way, or holds a lone surrogate |
+| `descriptor_invalid` | A descriptor does not match its schema in any other way, or holds a lone surrogate or a non-finite number |
 | `duplicate_provider` | Two installed providers share an `id` |
 | `unknown_provider` | An endpoint names a provider that is not installed |
 | `duplicate_tool_name` | The providers of one endpoint declare a tool name twice |

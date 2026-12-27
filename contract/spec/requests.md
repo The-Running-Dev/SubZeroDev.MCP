@@ -29,6 +29,7 @@ duration, sizes and correlation ID, and never arguments, result content or token
 | The handler fails in any other way | `internal` |
 | The handler passes `limits.timeoutMs` | `timeout` |
 | The caller cancels | `canceled` in the audit record; MCP sends no response |
+| The result holds a lone surrogate or a non-finite number | `internal` |
 | The result fails `outputSchema` | `internal` |
 | The result passes `limits.maxResultBytes` | `result_too_large` |
 
@@ -55,6 +56,9 @@ Absent arguments are `{}`. Arguments that fail `inputSchema` never reach the han
 
 A successful result carries `structuredContent`, valid against `outputSchema`, and one text block
 holding the same value as JSON. A result that fails `outputSchema` becomes `internal`.
+
+The result is checked against `outputSchema` first. `limits.maxResultBytes` is measured after
+redaction, on what is sent.
 
 `tools/list` sets `readOnlyHint` to `true` for `effect: "read"` and `false` for `effect: "write"`.
 Annotations are hints. They are never authorization.
