@@ -40,6 +40,12 @@ export function buildBundle(
   atMost(sorted.length, 10_000, 'the number of documents');
   atMost([...(siteUrl + baseUrl)].length, 2048, 'the length of the site address');
   atMost([...baseUrl].length, 512, 'the length of the base URL');
+  atMost([...locale].length, 64, 'the length of the locale');
+  atMost(
+    sorted.reduce((sum, document) => sum + document.sections.length, 0),
+    100_000,
+    'the number of sections',
+  );
   let total = 0;
   const entries = sorted.map(({ sections, ...document }, index) => {
     const of = `of "${document.documentId}"`;

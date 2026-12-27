@@ -338,7 +338,53 @@ test('a long title over many sections is read once', async () => {
   const title = 'w '.repeat(256);
   const made = await bundle('alpha', [{ id: 'docs/a', title, sections }]);
   assert.equal(bm25Search([made], 'w').length, 4000);
-  assert.equal(indexBundle(made).postings.has('w'), false);
+  assert.equal(indexBundle(made).text.has('w'), false);
+});
+
+test('a file that documents share is indexed once, and a query over it is quick', async () => {
+  const title = Array.from({ length: 512 }, (_, at) => String.fromCodePoint(0x4e00 + at)).join('');
+  const sections = Array.from({ length: 6250 }, (_, at) => section(`s${at}`, at ? '' : 'needle'));
+  const pages = Array.from({ length: 16 }, (_, at) => ({ id: `docs/${at + 10}`, title, sections }));
+  const made = await bundle('alpha', pages);
+  assert.equal(indexBundle(made).text.get('needle'), 0);
+  const started = Date.now();
+  assert.equal(bm25Search([made], title).length, 100_000);
+  assert.equal(bm25Search([made], 'needle').length, 16);
+  assert.ok(Date.now() - started < 4000, `${Date.now() - started} ms`);
+
+  const more = [...pages, { id: 'docs/z', sections: [section(null, '')] }];
+  await assert.rejects(bundle('alpha', more), { code: 'too_many_sections' });
+});
+
+test('the outermost heading counts where it is not the title', async () => {
+  const sections = [section(null, '', { headingPath: ['Server'] })];
+  const made = await bundle('alpha', [
+    { id: 'docs/a', title: 'Server', sections },
+    { id: 'docs/b', title: 'Client', sections },
+  ]);
+  assert.deepEqual(bm25Search([made], 'client').map((hit) => hit.documentId), ['docs/b']);
+  // Once from the title of one, once from the heading of the other: a tie, so by document.
+  assert.deepEqual(bm25Search([made], 'server').map((hit) => hit.documentId), ['docs/a', 'docs/b']);
+});
+
+test('hits whose text does not hold the word are excerpted quickly', async () => {
+  const pages = Array.from({ length: 15 }, (_, at) => ({
+    id: `docs/${at + 10}`,
+    title: 'zebra',
+    sections: [section(null, `${'a '.repeat(2_000_000)}${at}`)],
+  }));
+  const { run } = tools([state(await bundle('alpha', pages))]);
+  bm25Search([], '');
+  run('content_search', { query: 'absent' });
+  const started = Date.now();
+  assert.equal(run('content_search', { query: 'zebra', limit: 50 }).hits.length, 15);
+  assert.ok(Date.now() - started < 4000, `${Date.now() - started} ms`);
+});
+
+test('an excerpt looks for a word in the first 65536 code points only', () => {
+  const at = (before: number) => excerpt(`${'🙂'.repeat(before)} needle`, 'needle').excerpt;
+  assert.ok(at(65_534).endsWith('needle'));
+  assert.ok(!at(65_535).includes('needle'));
 });
 
 test('every result fits when every field is as long as the format allows', async () => {
@@ -382,4 +428,11 @@ test('runs of millions of characters or of marks are read, and quickly', () => {
 test('an excerpt finds a word that a symbol stands for', () => {
   const found = excerpt(`${'a '.repeat(300)}5 ㎞ ${'z '.repeat(300)}`, 'km');
   assert.ok(found.excerpt.includes('㎞'));
+  assert.ok(excerpt(`${'a '.repeat(300)}\u20a8`, 'rs').excerpt.endsWith('\u20a8'));
+});
+
+test('an excerpt finds a kana whose mark is written apart', () => {
+  for (const [written, query] of [['か\u3099', 'が'], ['ハ\u309a', 'パ'], ['ﾄﾞ', 'ド']] as const) {
+    assert.ok(excerpt(`${'x '.repeat(500)}${written}`, query).excerpt.endsWith(written), query);
+  }
 });

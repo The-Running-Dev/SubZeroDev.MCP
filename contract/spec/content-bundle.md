@@ -74,6 +74,7 @@ points.
 | One document file | 4 MiB |
 | All documents, the `sizeBytes` of each added up | 64 MiB |
 | Documents | 10000 |
+| Sections of all documents, those of a shared file counted for each | 100000 |
 | `title`, `anchor`, each entry of `headingPath` | 512 |
 | Entries of `headingPath` | 6 |
 | Tags of a document, and the length of each | 32, of 128 |
@@ -103,6 +104,7 @@ next, and reports the code of the first that fails.
 | `document_mismatch` | A file's length is not `sizeBytes`, or its digest is not `revisionId` |
 | `document_invalid` | A file is not JSON in its RFC 8785 form, or breaks its schema |
 | `anchor_invalid` | A `null` anchor is not first, or two sections share an anchor |
+| `too_many_sections` | The documents have more than 100000 sections in all |
 
 `vectors/bundle.json` holds bundles with the code each one gives, or `null` for a valid bundle.
 `manifest` is the text of the manifest file, and `documents` maps a `<hex>` to the text of its file,

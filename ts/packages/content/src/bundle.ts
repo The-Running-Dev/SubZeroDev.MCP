@@ -63,7 +63,8 @@ export type BundleErrorCode =
   | 'document_missing'
   | 'document_mismatch'
   | 'document_invalid'
-  | 'anchor_invalid';
+  | 'anchor_invalid'
+  | 'too_many_sections';
 
 export class BundleError extends Error {
   readonly code: BundleErrorCode;
@@ -84,6 +85,7 @@ export const limits = {
   documentBytes: 4 * 1024 * 1024,
   bundleBytes: 64 * 1024 * 1024,
   documents: 10_000,
+  sections: 100_000,
   tags: 32,
   tag: 128,
   language: 64,
@@ -293,6 +295,13 @@ export async function readBundle(read: ReadFile): Promise<Bundle> {
       const named = anchors.filter((anchor) => anchor !== null);
       return anchors.lastIndexOf(null) > 0 || new Set(named).size !== named.length;
     }),
+  );
+
+  // A shared file counts for each document that names it.
+  refuse(
+    'too_many_sections',
+    entries.reduce((sum, entry) => sum + parsed.get(hex(entry.revisionId))!.sections.length, 0) >
+      limits.sections,
   );
 
   const documents = new Map(

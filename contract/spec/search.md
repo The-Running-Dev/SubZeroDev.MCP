@@ -31,8 +31,8 @@ idf   = ln(1 + (N - n + 0.5) / (n + 0.5))
 score = sum of idf * f * (k1 + 1) / (f + k1 * (1 - b + b * L / A))
 ```
 
-The sum is over the distinct tokens of the query, in the order they first appear. A section that
-holds none of them is not a hit.
+The sum is over the first 64 distinct tokens of the query, in the order they first appear; any others
+are ignored. A section that holds none of them is not a hit.
 
 The sections searched are those of every source the caller may see that has an active snapshot.
 Filters by source, collection or tag remove hits and change no score.
@@ -45,8 +45,10 @@ UTF-16 code units; then the position of the section in its document.
 ## Excerpt
 
 At most 240 code points of the section's `text`, starting 80 before the first token of the text that
-the query holds, or at the start when it holds none, and moved back so that it does not end short of
-240. Line feeds become spaces. `truncated` is `true` when the excerpt is not the whole text.
+is one of those the sum is over, and moved back so that it does not end short of 240. Only a token
+that starts in the first 65536 code points of the text is looked for; with none, the excerpt is the
+start of the text. Line feeds become spaces. `truncated` is `true` when the excerpt is not the whole
+text.
 
 ## Limits of this search
 

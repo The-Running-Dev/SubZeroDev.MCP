@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
+import { buildBundle } from './bundle.ts';
 import mcpContent from './index.ts';
 
 const context = { siteDir: 'site', siteConfig: { url: 'https://example.test' }, i18n: { currentLocale: 'en' } };
@@ -61,4 +62,22 @@ test('a bundle that is already in the output fails the build', async (t) => {
 test('bad options are refused', () => {
   assert.throws(() => mcpContent(context, { sourceId: 'Not valid' }), /sourceId/);
   assert.throws(() => mcpContent(context, { sourceId: 'a', sourceRevision: 'main' }), /sourceRevision/);
+});
+
+test('a bundle past a limit of the whole is not written', () => {
+  const source = { sourceId: 'a', siteUrl: 'https://a.test', baseUrl: '/', locale: 'en', build: { generator: 'g' } };
+  const page = {
+    documentId: 'docs/a',
+    collection: 'docs',
+    title: 'A',
+    canonicalUrl: 'https://a.test/docs/a',
+    tags: [],
+    completeness: 'complete' as const,
+    sections: Array.from({ length: 100_001 }, (_, at) => (
+      { anchor: `${at}`, headingPath: ['A'], level: 2, text: '', links: [], codeBlocks: [] }
+    )),
+  };
+  assert.throws(() => buildBundle(source, [page]), /number of sections is 100001/);
+  const locale = `en${'-abcdefgh'.repeat(7)}`;
+  assert.throws(() => buildBundle({ ...source, locale }, []), /length of the locale is 65/);
 });

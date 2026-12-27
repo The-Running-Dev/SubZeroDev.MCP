@@ -9,7 +9,7 @@ import {
 } from '@subzerodevelopment/mcp-contracts';
 import { createHash } from 'node:crypto';
 import type { Bundle, ContentDocument, Section } from './bundle.ts';
-import { bm25Search, excerpt, type Search } from './search.ts';
+import { bm25Search, excerpter, type Search } from './search.ts';
 
 /** A configured source. `active` is absent until a snapshot is verified, or once it is too old. */
 export interface SourceState {
@@ -407,10 +407,11 @@ export function contentProvider({ sources, visible, search = bm25Search }: Conte
       });
       const from = at.position[0]!;
       // Documents that share a file share its sections, and an excerpt of one is that of all.
-      const excerpts = new Map<Section, ReturnType<typeof excerpt>>();
+      const excerptOf = excerpter(query);
+      const excerpts = new Map<Section, ReturnType<typeof excerptOf>>();
       const hits = page(from, found.length, Number(input.limit ?? defaultPage), (index) => {
         const { source, document, section } = found[index]!;
-        const part = excerpts.get(section) ?? excerpt(section.text, query);
+        const part = excerpts.get(section) ?? excerptOf(section.text);
         excerpts.set(section, part);
         return {
           ...provenanceOf(source, document, part.truncated),

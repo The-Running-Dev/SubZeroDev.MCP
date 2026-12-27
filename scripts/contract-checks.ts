@@ -106,6 +106,7 @@ export const bundleError = ({ manifest: text, documents: files }: Bundle): strin
           return anchors.lastIndexOf(null) > 0 || duplicates(anchors.filter((anchor) => anchor !== null));
         }),
     ],
+    ['too_many_sections', () => read().reduce((sum, file) => sum + file.sections.length, 0) > 100_000],
   ];
   const documented = readFileSync(new URL('spec/content-bundle.md', contract), 'utf8');
   assert.deepEqual(
