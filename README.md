@@ -2,7 +2,9 @@
 
 Shared MCP tool contract, content bundle format and server packages for SubZeroDev products.
 
-**Status:** the contract is drafted. There is no working server or client yet, and nothing is published.
+**Status:** the contract is drafted, and the TypeScript contracts package checks the schema profile
+and computes the contract digest. There is no working server or client yet, and nothing is
+published.
 
 ## Layout
 
