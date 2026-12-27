@@ -1,15 +1,14 @@
 import { randomUUID } from 'node:crypto';
 import {
   createMcpHandler,
-  ProtocolError,
-  ProtocolErrorCode,
   Server,
   type McpRequestContext,
 } from '@modelcontextprotocol/server';
-import { errorCodes } from './errors.ts';
 import { hostAllowed, originAllowed, readBody } from './http.ts';
-import { createPipeline, type Exchange, type Hooks, type Outcome } from './pipeline.ts';
-import { checkStartup, type ExposedTool } from './startup.ts';
+import { createPipeline, type Hooks } from './pipeline.ts';
+import { answer, listed, separateArguments, type Call } from './protocol.ts';
+import { checkStartup } from './startup.ts';
+import { serveEndpointOnStdio, type StdioHandle, type StdioStreams } from './stdio.ts';
 import type { Caller, Provider, ServerConfig } from './types.ts';
 import { isObject } from './validate.ts';
 
@@ -28,14 +27,12 @@ export interface McpServerOptions extends Hooks {
 export interface McpServerHandle {
   /** Serves one HTTP request. The `Host` header must be on the request. */
   fetch(request: Request): Promise<Response>;
+  /**
+   * Serves one public endpoint, named by its `id`, over a pipe: by default this process's stdin and
+   * stdout. Nothing else may then write to stdout.
+   */
+  stdio(endpoint: string, streams?: StdioStreams): StdioHandle;
   close(): Promise<void>;
-}
-
-interface Call extends Exchange {
-  arguments: unknown;
-  signal: AbortSignal;
-  /** Set by whichever records the call first. */
-  recorded: boolean;
 }
 
 const refuse = (status: number, message: string, code = -32000, headers?: Record<string, string>) =>
@@ -43,32 +40,6 @@ const refuse = (status: number, message: string, code = -32000, headers?: Record
     { jsonrpc: '2.0', error: { code, message }, id: null },
     { status, ...(headers ? { headers } : {}) },
   );
-
-const listed = ({ descriptor }: ExposedTool) => ({
-  name: descriptor.name,
-  title: descriptor.title,
-  description: descriptor.description,
-  inputSchema: descriptor.inputSchema as { type: 'object' },
-  outputSchema: descriptor.outputSchema as { type: 'object' },
-  annotations: { readOnlyHint: descriptor.effect === 'read' },
-  _meta: { 'subzerodev/untrusted': descriptor.output.untrusted },
-});
-
-function answer(outcome: Outcome, correlationId: string) {
-  if (outcome.kind === 'unknown_tool') {
-    throw new ProtocolError(ProtocolErrorCode.InvalidParams, 'Unknown tool', { correlationId });
-  }
-  if (outcome.kind === 'ok') {
-    return {
-      content: [{ type: 'text' as const, text: outcome.text }],
-      structuredContent: outcome.structured,
-    };
-  }
-  const { code, retryable } = outcome;
-  const { category } = errorCodes[code];
-  const text = JSON.stringify({ error: { code, category, retryable, correlationId } });
-  return { content: [{ type: 'text' as const, text }], isError: true };
-}
 
 // Read to its end, so that what became of a call is known before it is answered.
 async function complete(response: Response, disconnected: AbortSignal): Promise<Response> {
@@ -91,28 +62,13 @@ async function complete(response: Response, disconnected: AbortSignal): Promise<
   return new Response(Buffer.concat(chunks), { status, headers });
 }
 
-// The SDK drops a `__proto__` argument while parsing. The arguments are therefore taken from the
-// body as it was received and kept from the SDK, so that validation sees what the caller sent.
-function separateArguments(message: unknown): { message: unknown; args: unknown } {
-  if (!isObject(message) || message.method !== 'tools/call' || !isObject(message.params)) {
-    return { message, args: {} };
-  }
-  const { arguments: sent, ...params } = message.params;
-  return {
-    message: {
-      ...message,
-      params: { ...params, name: typeof params.name === 'string' ? params.name : '' },
-    },
-    args: Object.hasOwn(message.params, 'arguments') ? sent : {},
-  };
-}
-
 export function createMcpServer(options: McpServerOptions): McpServerHandle {
   const { http, endpoints } = checkStartup(options.config, options.providers);
   const { authenticate, serverInfo = { name: 'subzerodev-mcp', version: '0.0.0' } } = options;
   const limit = http.maxRequestBytes ?? 65536;
   const pipeline = createPipeline(options);
   const running = new Set<AbortController>();
+  const pipes = new Set<StdioHandle>();
   let closed = false;
 
   const handler = createMcpHandler(
@@ -211,10 +167,26 @@ export function createMcpServer(options: McpServerOptions): McpServerHandle {
         return refuse(500, 'Internal error', -32603);
       }
     },
-    close() {
+    stdio(id, streams = {}) {
+      if (closed) throw new Error('Server closed');
+      const endpoint = [...endpoints.values()].find((known) => known.id === id);
+      if (!endpoint) throw new Error(`No endpoint ${id}`);
+      const pipe = serveEndpointOnStdio({
+        ...streams,
+        endpoint,
+        pipeline,
+        serverInfo,
+        maxRequestBytes: limit,
+      });
+      pipes.add(pipe);
+      void pipe.closed.then(() => pipes.delete(pipe));
+      return pipe;
+    },
+    async close() {
       closed = true;
       for (const stop of running) stop.abort();
-      return handler.close();
+      await Promise.all([...pipes].map((pipe) => pipe.close()));
+      await handler.close();
     },
   };
 }

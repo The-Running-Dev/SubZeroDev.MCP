@@ -13,7 +13,7 @@
   "scripts": {
     "build": "tsc -b && tsc -p tsconfig.scripts.json",
     "check:deps": "node scripts/check-dependencies.ts",
-    "test": "node --test \"scripts/**/*.test.ts\" \"ts/packages/*/src/**/*.test.ts\" \"conformance/**/*.test.ts\""
+    "test": "node --test \"scripts/**/*.test.ts\" \"ts/packages/*/src/**/*.test.ts\" \"hosts/*/src/**/*.test.ts\" \"conformance/**/*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
