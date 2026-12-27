@@ -22,8 +22,8 @@ export const rules: Record<string, Rule> = {
   'ts/packages/content': { name: `${scope}mcp-content`, runtime: [contracts] },
   'ts/packages/docusaurus-plugin': {
     name: `${scope}docusaurus-plugin-mcp-content`,
-    // The HTML parser is named here by the change that chooses it.
-    runtime: [contracts],
+    // parse5 reads the built HTML.
+    runtime: [contracts, 'parse5'],
     peer: ['@docusaurus/*'],
   },
   'ts/packages/server': {

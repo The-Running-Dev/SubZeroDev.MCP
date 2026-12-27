@@ -1,0 +1,18 @@
+---
+title: Browser only
+---
+
+import BrowserOnly from '@docusaurus/BrowserOnly';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# Browser only
+
+Served to everyone.
+
+<BrowserOnly>{() => <p>{['FIXTURE', 'BROWSER'].join('-')}</p>}</BrowserOnly>
+
+<Tabs lazy>
+  <TabItem value="one" label="One" default>Built tab.</TabItem>
+  <TabItem value="two" label="Two">FIXTURE-LAZY</TabItem>
+</Tabs>
