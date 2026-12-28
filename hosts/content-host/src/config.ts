@@ -1,6 +1,7 @@
 // The host's configuration. It is written by the operator and is the only place an address comes
 // from: no tool takes one.
 
+import type { ServerConfig } from '@subzerodevelopment/mcp-server';
 import { resolve } from 'node:path';
 
 export interface SourceConfig {
@@ -22,6 +23,8 @@ export interface HostConfig {
   loadSeconds: number;
   /** How long after it was last verified a snapshot is no longer served. */
   maxStaleSeconds: number;
+  /** What the server accepts of a request. The server checks the values. */
+  http?: NonNullable<ServerConfig['http']>;
 }
 
 const loopback = new Set(['localhost', '127.0.0.1', '[::1]']);
@@ -64,6 +67,7 @@ export function readConfig(value: unknown, directory: string): HostConfig {
     'confirmSeconds',
     'loadSeconds',
     'maxStaleSeconds',
+    'http',
   ]);
   if (!Array.isArray(top.sources) || !top.sources.length) fail('sources must be a list');
 
@@ -112,5 +116,25 @@ export function readConfig(value: unknown, directory: string): HostConfig {
   if (maxStaleSeconds < 2 * refreshSeconds + confirmSeconds) {
     fail('maxStaleSeconds must be at least twice refreshSeconds plus confirmSeconds');
   }
-  return { sources, refreshSeconds, confirmSeconds, loadSeconds, maxStaleSeconds };
+  const http =
+    top.http === undefined
+      ? undefined
+      : record(top.http, 'http', ['allowedHosts', 'allowedOrigins', 'maxRequestBytes']);
+  return {
+    sources,
+    refreshSeconds,
+    confirmSeconds,
+    loadSeconds,
+    maxStaleSeconds,
+    ...(http ? { http } : {}),
+  };
+}
+
+/** `address:port`, an IPv6 address in brackets. */
+export function readListen(value: string): { address: string; port: number } {
+  const [, address, port] = /^(\[[0-9a-fA-F:.]+\]|[^:[\]]+):([0-9]{1,5})$/.exec(value) ?? [];
+  if (address === undefined || Number(port) > 65535) {
+    throw new Error('--listen takes <address>:<port>, such as 127.0.0.1:3000 or [::1]:3000');
+  }
+  return { address: address.replace(/^\[|\]$/g, ''), port: Number(port) };
 }
