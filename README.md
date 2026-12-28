@@ -8,8 +8,8 @@ cases run against it over HTTP. The content bundle format is drafted, with vecto
 Docusaurus plugin writes it, and the content package reads and searches it and serves five tools. The
 content host loads it from a site or a build folder and serves it over stdio. It has no HTTP or
 container mode yet.
-In .NET there is only a test that computes the digest vectors. There is no client or .NET package yet,
-and nothing is published.
+In .NET there is only a test that computes the digest vectors. There is no client or .NET package yet.
+The contracts package and the Docusaurus plugin are on npm as 0.1.0; nothing else is published.
 
 ## Layout
 
@@ -69,5 +69,4 @@ npm publish -w ts/packages/docusaurus-plugin
 ```
 
 A published version cannot be replaced, so raise `version` in both packages, and in the packages
-that depend on them, before publishing again. After the first publish, correct the status at the top
-of this file.
+that depend on them, before publishing again.
