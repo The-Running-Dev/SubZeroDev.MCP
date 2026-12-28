@@ -5,12 +5,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/The-Running-Dev/SubZeroDev.Mcp.git",
+    "url": "git+https://github.com/The-Running-Dev/SubZeroDev.MCP.git",
     "directory": "ts/packages/contracts"
   },
-  "homepage": "https://github.com/The-Running-Dev/SubZeroDev.Mcp/tree/main/ts/packages/contracts#readme",
+  "homepage": "https://github.com/The-Running-Dev/SubZeroDev.MCP/tree/main/ts/packages/contracts#readme",
   "bugs": {
-    "url": "https://github.com/The-Running-Dev/SubZeroDev.Mcp/issues"
+    "url": "https://github.com/The-Running-Dev/SubZeroDev.MCP/issues"
   },
   "type": "module",
   "engines": {

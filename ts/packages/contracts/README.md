@@ -2,7 +2,7 @@
 
 Types and rules of the SubZeroDev MCP contract: canonical JSON, the contract digest, the schema
 profile and the error codes. The
-[contract](https://github.com/The-Running-Dev/SubZeroDev.Mcp/tree/main/contract) holds the schemas,
+[contract](https://github.com/The-Running-Dev/SubZeroDev.MCP/tree/main/contract) holds the schemas,
 spec and test vectors.
 
 ```sh

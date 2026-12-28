@@ -3,7 +3,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
-namespace SubZeroDev.Mcp.Contracts.Tests;
+namespace SubZeroDev.MCP.Contracts.Tests;
 
 // RFC 8785 and the contract digest, written apart from the TypeScript so that the vectors are read
 // twice. It moves to the Contracts library when that exists.

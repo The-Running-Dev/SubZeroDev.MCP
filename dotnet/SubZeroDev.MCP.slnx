@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="tests/SubZeroDev.MCP.Contracts.Tests/SubZeroDev.MCP.Contracts.Tests.csproj" />
+  </Folder>
+</Solution>
