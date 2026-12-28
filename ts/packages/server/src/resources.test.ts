@@ -71,7 +71,7 @@ function provider(id = 'items', effect = 'read'): Provider {
   };
 }
 
-function served(options: { policy?: Policy; expose?: string[] } = {}) {
+function served(options: { policy?: Policy; expose?: string[]; provider?: Provider } = {}) {
   const records: AuditRecord[] = [];
   const server = createMcpServer({
     config: {
@@ -85,7 +85,7 @@ function served(options: { policy?: Policy; expose?: string[] } = {}) {
         },
       ],
     },
-    providers: [provider()],
+    providers: [options.provider ?? provider()],
     ...(options.policy ? { policy: options.policy } : {}),
     audit: (record) => void records.push(record),
   });
@@ -269,4 +269,41 @@ test('resources must name read tools, and one provider of an endpoint has them',
   const unnamed = provider();
   unnamed.resources!.read.tool = 'items_none';
   assert.throws(start([unnamed]), /is not its read tool/);
+});
+
+test('a resource function that throws is an internal error without its text', async () => {
+  const fail = () => {
+    throw new Error('private detail');
+  };
+  for (const broken of ['list.args', 'list.page', 'read.args']) {
+    const items = provider();
+    const { list, read } = items.resources!;
+    if (broken === 'list.args') list.args = fail;
+    if (broken === 'list.page') list.page = fail;
+    if (broken === 'read.args') read.args = fail;
+    const { server, seen } = served({ provider: items });
+    const client = await overHttp(server, 'auto');
+    const reading = broken === 'read.args';
+    const request = reading ? client.readResource({ uri: 'item://a' }) : client.listResources();
+    assert.equal((await refused(request)).message, 'internal', broken);
+    assert.deepEqual(seen(), [[reading ? 'items_get' : 'items_list', 'internal']], broken);
+    await client.close();
+  }
+});
+
+test('resource functions may be methods of a class instance', async () => {
+  class Get {
+    tool = 'items_get';
+    scheme = 'item://';
+    args(uri: string) {
+      return { id: uri.slice(this.scheme.length) };
+    }
+  }
+  const items = provider();
+  items.resources!.read = new Get();
+  const { server } = served({ provider: items });
+  const client = await overHttp(server, 'auto');
+  const { contents } = await client.readResource({ uri: 'item://a' });
+  assert.equal((contents[0] as { text: string }).text, '{"body":"item a"}');
+  await client.close();
 });

@@ -214,12 +214,15 @@ export function createPipeline({ policy, redact, audit = writeToStderr }: Hooks)
       name: string,
       args: unknown,
       cancel: AbortSignal,
+      finish?: (result: Record<string, unknown>) => void,
     ): Promise<Outcome> {
       const started = performance.now();
       const tool = exchange.endpoint.tools.get(name);
       let outcome: Outcome;
       try {
         outcome = await steps(exchange, tool, args, cancel);
+        // Run before the record is written, so that a failure here is what it says.
+        if (outcome.kind === 'ok') finish?.(outcome.structured);
       } catch {
         outcome = { kind: 'error', code: 'internal', retryable: false };
       }

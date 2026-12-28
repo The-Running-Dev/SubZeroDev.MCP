@@ -195,7 +195,13 @@ export function checkStartup(config: ServerConfig, providers: readonly Provider[
     const exposes = (name: string) => endpoint.expose.includes(name);
     if (!resources || !exposes(resources.list.tool) || !exposes(resources.read.tool)) return {};
     const { list, read } = resources;
-    return { resources: { list: { ...list }, read: { ...read } } };
+    // Bound, so that methods of a class instance keep working.
+    return {
+      resources: {
+        list: { tool: list.tool, args: list.args.bind(list), page: list.page.bind(list) },
+        read: { tool: read.tool, args: read.args.bind(read) },
+      },
+    };
   });
 
   // Copied, so that changing what was passed in afterwards changes nothing that is served.

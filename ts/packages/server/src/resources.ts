@@ -45,10 +45,24 @@ export function serveResources(
 ) {
   const { list, read } = endpoint.resources!;
 
+  /** A resource function that throws is an internal error. Its text goes nowhere. */
+  async function ask<T>(call: Call, tool: string, make: () => T): Promise<T> {
+    try {
+      return make();
+    } catch {
+      await pipeline.record(call, tool, 'internal', performance.now());
+      throw failure('internal', false, call.correlationId);
+    }
+  }
+
   server.setRequestHandler('resources/list', async ({ params }, { mcpReq }) => {
     const { call, cancel } = take(mcpReq);
     call.recorded = true;
-    const outcome: Outcome = await pipeline.call(call, list.tool, list.args(params?.cursor), cancel);
+    const args = await ask(call, list.tool, () => list.args(params?.cursor));
+    let page: ReturnType<typeof list.page> | undefined;
+    const outcome: Outcome = await pipeline.call(call, list.tool, args, cancel, (result) => {
+      page = list.page(result);
+    });
     const { correlationId } = call;
     // Hidden as a tool is hidden from the list of tools.
     if (outcome.kind === 'unknown_tool') return { resources: [] };
@@ -57,7 +71,7 @@ export function serveResources(
       const code = outcome.code === 'invalid_arguments' ? 'cursor_invalid' : outcome.code;
       throw failure(code, outcome.retryable, correlationId);
     }
-    const { resources, nextCursor } = list.page(outcome.structured);
+    const { resources, nextCursor } = page!;
     const _meta = untrusted(endpoint, list.tool);
     return {
       resources: resources.map((resource) => ({ ...resource, _meta })),
@@ -72,7 +86,7 @@ export function serveResources(
     call.recorded = true;
     const { correlationId } = call;
     const { uri } = params;
-    const args = read.args(uri);
+    const args = await ask(call, read.tool, () => read.args(uri));
     if (args === undefined) {
       await pipeline.record(call, read.tool, 'rejected', performance.now());
       throw notFound(correlationId);
