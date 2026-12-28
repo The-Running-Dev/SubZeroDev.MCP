@@ -2,68 +2,19 @@
 
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
-import { canonicalize } from '@subzerodevelopment/mcp-contracts';
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { published, site } from '../test/published.ts';
 import { readConfig } from './config.ts';
 import { createContentHost } from './host.ts';
 import { folderReader, siteReader } from './read.ts';
 import { createSource, type SourceEvent } from './source.ts';
 
-const sha = (data: string) => `sha256:${createHash('sha256').update(data).digest('hex')}`;
-const site = 'https://docs.test';
 const day = 86_400_000;
-
-/** The files of a bundle holding one page for each entry, written as a writer writes them. */
-function published(pages: Record<string, string>, over: Record<string, unknown> = {}) {
-  const files = new Map<string, string>();
-  const documents = Object.keys(pages)
-    .sort()
-    .map((documentId) => {
-      const section = {
-        anchor: null,
-        headingPath: ['Top'],
-        level: 1,
-        text: pages[documentId],
-        links: [],
-        codeBlocks: [],
-      };
-      const body = canonicalize({ formatVersion: '1.0', sections: [section] });
-      const revisionId = sha(body);
-      files.set(`docs/${revisionId.slice(7)}.json`, body);
-      return {
-        documentId,
-        revisionId,
-        collection: documentId.split('/')[0]!,
-        title: documentId,
-        canonicalUrl: `${site}/${documentId}`,
-        language: 'en',
-        tags: [],
-        state: 'published',
-        visibility: 'public',
-        completeness: 'complete',
-        sizeBytes: Buffer.byteLength(body),
-      };
-    });
-  const manifest = {
-    formatVersion: '1.0',
-    sourceId: 'product',
-    siteUrl: site,
-    baseUrl: '/',
-    locale: 'en',
-    documents,
-    ...over,
-  };
-  const snapshotId = sha(canonicalize(manifest));
-  const whole = { ...manifest, snapshotId, build: { generator: 'test' } };
-  files.set('manifest.json', canonicalize(whole));
-  return { files, snapshotId };
-}
 
 /** A source over files that a test can change, with a clock it can move. */
 function source(first: Map<string, string>) {
@@ -271,7 +222,7 @@ test('a configuration names each source by an https origin, or a loopback one', 
     { loadSeconds: 0 },
     { maxStaleSeconds: 10 },
     { refreshSeconds: 60, confirmSeconds: 3600, maxStaleSeconds: 120 },
-    { http: {} },
+    { port: 80 },
   ]) {
     assert.throws(() => read({}, over), /Configuration/, JSON.stringify(over));
   }

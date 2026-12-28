@@ -1,0 +1,13 @@
+# Only what the content host's image is built from.
+*
+!package.json
+!package-lock.json
+!tsconfig.base.json
+!ts
+!hosts
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/*.test.ts
+ts/packages/*/test
+hosts/*/test

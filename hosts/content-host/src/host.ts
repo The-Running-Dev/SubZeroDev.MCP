@@ -13,12 +13,15 @@ export interface HostOptions {
   config: HostConfig;
   log?: (event: SourceEvent) => void;
   fetch?: typeof fetch;
+  now?: () => number;
 }
 
 export interface ContentHost {
   server: McpServerHandle;
   /** Resolves when each source read from a folder has been read once. Sites are not waited for. */
   ready: Promise<void>;
+  /** Whether any source has a snapshot that is served. */
+  serving(): boolean;
   close(): Promise<void>;
 }
 
@@ -31,6 +34,7 @@ export function createContentHost(options: HostOptions): ContentHost {
   const stop = new AbortController();
   const { signal } = stop;
   const request = options.fetch ? { fetch: options.fetch } : {};
+  const clock = options.now ? { now: options.now } : {};
 
   const create = ({ folder, ...source }: SourceConfig) => {
     // A folder has no cache in front of it, so a second is enough to see a build still writing.
@@ -44,6 +48,7 @@ export function createContentHost(options: HostOptions): ContentHost {
       confirm: () => sleep(confirmSeconds * 1000, undefined, { signal }),
       maxStaleMs: config.maxStaleSeconds * 1000,
       loadMs: config.loadSeconds * 1000,
+      ...clock,
       log: (event) => {
         if (!signal.aborted) log(event);
       },
@@ -54,6 +59,7 @@ export function createContentHost(options: HostOptions): ContentHost {
   const provider = contentProvider({ sources: () => sources.map((source) => source.state()) });
   const server = createMcpServer({
     config: {
+      ...(config.http ? { http: config.http } : {}),
       endpoints: [
         {
           id: endpointId,
@@ -81,6 +87,7 @@ export function createContentHost(options: HostOptions): ContentHost {
   return {
     server,
     ready: Promise.all(first.filter((_, index) => config.sources[index]?.folder)).then(() => {}),
+    serving: () => sources.some((source) => source.state().active !== undefined),
     async close() {
       stop.abort();
       await server.close();
