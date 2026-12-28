@@ -1,6 +1,6 @@
 # Docusaurus content plugin
 
-Writes a site's public content as a [content bundle](https://github.com/The-Running-Dev/SubZeroDev.Mcp/blob/main/contract/spec/content-bundle.md) to
+Writes a site's public content as a [content bundle](https://github.com/The-Running-Dev/SubZeroDev.MCP/blob/main/contract/spec/content-bundle.md) to
 `mcp-content/v1/` in the build output, one bundle for each locale.
 
 ```sh

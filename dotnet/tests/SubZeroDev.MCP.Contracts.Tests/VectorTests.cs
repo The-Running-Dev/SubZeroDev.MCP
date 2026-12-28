@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace SubZeroDev.Mcp.Contracts.Tests;
+namespace SubZeroDev.MCP.Contracts.Tests;
 
 public class VectorTests
 {
