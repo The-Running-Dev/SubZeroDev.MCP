@@ -17,5 +17,8 @@ The language-neutral contract that every implementation in this repository confo
 - [Content bundle](spec/content-bundle.md)
 - [Content search](spec/search.md)
 - [Content tools](spec/content-tools.md)
+- [Resources](spec/resources.md)
+
+[Gaps before 1.0](gaps.md) lists what existing servers need that the contract does not give yet.
 
 `npm test` checks the schemas and vectors against each other.

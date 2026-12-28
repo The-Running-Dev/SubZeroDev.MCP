@@ -8,7 +8,7 @@ import {
 } from '@subzerodevelopment/mcp-contracts';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { configSchema, providerSchema } from './schemas.ts';
-import type { EndpointConfig, Provider, ServerConfig, ToolHandler } from './types.ts';
+import type { EndpointConfig, Provider, Resources, ServerConfig, ToolHandler } from './types.ts';
 import { compileProfile, isObject } from './validate.ts';
 
 export type StartupCode =
@@ -49,6 +49,8 @@ export interface Endpoint {
   access: EndpointConfig['access'];
   /** The exposed tools, sorted by name. */
   tools: Map<string, ExposedTool>;
+  /** Present when a provider has resources and the endpoint exposes both tools behind them. */
+  resources?: Resources;
 }
 
 export interface Setup {
@@ -175,6 +177,33 @@ export function checkStartup(config: ServerConfig, providers: readonly Provider[
     }
   });
 
+  // Resources are code, not configuration, so a mistake in them has no code of the contract.
+  for (const { descriptor, resources } of providers) {
+    if (!resources) continue;
+    for (const name of [resources.list.tool, resources.read.tool]) {
+      if (descriptor.tools.find((tool) => tool.name === name)?.effect !== 'read') {
+        throw new Error(`Resources of ${descriptor.provider.id}: ${name} is not its read tool`);
+      }
+    }
+  }
+  const behind = endpoints.map((endpoint) => {
+    const found = endpoint.providers.flatMap((id) => installed.get(id)?.resources ?? []);
+    if (found.length > 1) {
+      throw new Error(`Endpoint ${endpoint.id}: only one provider may have resources`);
+    }
+    const [resources] = found;
+    const exposes = (name: string) => endpoint.expose.includes(name);
+    if (!resources || !exposes(resources.list.tool) || !exposes(resources.read.tool)) return {};
+    const { list, read } = resources;
+    // Bound, so that methods of a class instance keep working.
+    return {
+      resources: {
+        list: { tool: list.tool, args: list.args.bind(list), page: list.page.bind(list) },
+        read: { tool: read.tool, args: read.args.bind(read) },
+      },
+    };
+  });
+
   // Copied, so that changing what was passed in afterwards changes nothing that is served.
   return {
     http: structuredClone(config.http ?? {}),
@@ -185,6 +214,7 @@ export function checkStartup(config: ServerConfig, providers: readonly Provider[
           id: endpoint.id,
           path: endpoint.path,
           access: structuredClone(endpoint.access),
+          ...behind[index],
           tools: new Map(
             (exposed[index] ?? []).map(({ tool, handler }) => {
               const descriptor = structuredClone(tool);

@@ -10,6 +10,8 @@ export type {
   Policy,
   Provider,
   Redact,
+  ResourceEntry,
+  Resources,
   ServerConfig,
   ToolCall,
   ToolHandler,

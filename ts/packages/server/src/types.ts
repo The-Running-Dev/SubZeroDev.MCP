@@ -40,10 +40,38 @@ export interface ToolCall {
  */
 export type ToolHandler = (args: Record<string, unknown>, call: ToolCall) => unknown;
 
+export interface ResourceEntry {
+  uri: string;
+  name: string;
+  title?: string;
+  mimeType?: string;
+}
+
+/**
+ * A provider's items as read-only resources (contract/spec/resources.md). Both requests are calls
+ * of the provider's own read tools, and a resource holds nothing those tools do not return.
+ */
+export interface Resources {
+  list: {
+    tool: string;
+    args: (cursor: string | undefined) => Record<string, unknown>;
+    page: (result: Record<string, unknown>) => {
+      resources: ResourceEntry[];
+      nextCursor?: string;
+    };
+  };
+  read: {
+    tool: string;
+    /** `undefined` for a URI that names none of these resources. */
+    args: (uri: string) => Record<string, unknown> | undefined;
+  };
+}
+
 /** An installed provider: its descriptor and the code bound to its tool names. */
 export interface Provider {
   descriptor: ProviderDescriptor;
   handlers: Readonly<Record<string, ToolHandler>>;
+  resources?: Resources;
 }
 
 export interface ToolInfo {

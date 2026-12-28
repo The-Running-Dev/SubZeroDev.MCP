@@ -78,7 +78,12 @@ async function answers(client: Client) {
     // When each process verified the snapshot.
     results.push(JSON.parse(JSON.stringify(value, (key, v) => (key === 'verifiedAt' ? '' : v))));
   }
-  return { tools: tools.map((tool) => tool.name).sort(), results };
+  const { resources } = await client.listResources();
+  const { contents } = await client.readResource({ uri: resources[0]!.uri });
+  const [read] = contents as { text: string }[];
+  const resource = JSON.parse(read!.text, (key, v) => (key === 'verifiedAt' ? '' : v));
+  assert.deepEqual(resource, results[3]);
+  return { tools: tools.map((tool) => tool.name).sort(), resources, results };
 }
 
 test('the tools answer over HTTP as they do over stdio', async (t) => {
