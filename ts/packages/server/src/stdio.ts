@@ -14,6 +14,7 @@ import {
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import type { createPipeline } from './pipeline.ts';
 import { answer, listed, separateArguments, type Call } from './protocol.ts';
+import { serveResources, toolBehind } from './resources.ts';
 import type { Endpoint } from './startup.ts';
 import { isObject } from './validate.ts';
 
@@ -120,12 +121,13 @@ export function serveEndpointOnStdio(options: StdioOptions): StdioHandle {
       return;
     }
     let call: Waiting | undefined;
-    if (method === 'tools/call') {
+    const behind = toolBehind(endpoint, method);
+    if (method === 'tools/call' || behind !== undefined) {
       const params = isObject(message) && isObject(message.params) ? message.params : {};
       call = {
         ...exchange(line.length),
         arguments: args,
-        name: typeof params.name === 'string' ? params.name : '',
+        name: behind ?? (typeof params.name === 'string' ? params.name : ''),
         started: performance.now(),
       };
     }
@@ -225,7 +227,19 @@ export function serveEndpointOnStdio(options: StdioOptions): StdioHandle {
 
   const served = serveStdio(
     () => {
-      const server = new Server(serverInfo, { capabilities: { tools: {} } });
+      const { resources } = endpoint;
+      const server = new Server(serverInfo, {
+        capabilities: { tools: {}, ...(resources ? { resources: {} } : {}) },
+      });
+      /** The call a request was read as, taken once, and what cancels it. */
+      const take = ({ id, signal }: { id: unknown; signal: AbortSignal }) => {
+        const call = waiting.get(id as number);
+        const cancelled = cancels.get(id as number);
+        waiting.delete(id as number);
+        if (!call || !cancelled) throw new Error('This call was cancelled');
+        return { call, cancel: AbortSignal.any([signal, cancelled.signal, connection.signal]) };
+      };
+      if (resources) serveResources(server, pipeline, endpoint, take);
       server.setRequestHandler('tools/list', async (_, { mcpReq }) => {
         const cancelled = cancels.get(mcpReq.id as number);
         if (!cancelled) throw new Error('This request was cancelled');
@@ -233,12 +247,7 @@ export function serveEndpointOnStdio(options: StdioOptions): StdioHandle {
         return { tools: (await pipeline.visibleTools(exchange(0), signal)).map(listed) };
       });
       server.setRequestHandler('tools/call', async (request, { mcpReq }) => {
-        const ours = mcpReq.id as number;
-        const call = waiting.get(ours);
-        const cancelled = cancels.get(ours);
-        waiting.delete(ours);
-        if (!call || !cancelled) throw new Error('This call was cancelled');
-        const cancel = AbortSignal.any([mcpReq.signal, cancelled.signal, connection.signal]);
+        const { call, cancel } = take(mcpReq);
         const { name } = request.params;
         return answer(await pipeline.call(call, name, call.arguments, cancel), call.correlationId);
       });

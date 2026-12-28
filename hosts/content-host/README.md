@@ -1,8 +1,9 @@
 # Content host
 
 Verifies published [content bundles](../../contract/spec/content-bundle.md) and serves the five
-[content tools](../../contract/spec/content-tools.md) over MCP, on stdio or HTTP. It runs on your
-machine or in a container, and needs no hosted service.
+[content tools](../../contract/spec/content-tools.md) over MCP, on stdio or HTTP, with each document
+also a read-only [resource](../../contract/spec/resources.md). It runs on your machine or in a
+container, and needs no hosted service.
 
 ## Run
 

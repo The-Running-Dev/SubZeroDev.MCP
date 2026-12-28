@@ -436,3 +436,29 @@ test('an excerpt finds a kana whose mark is written apart', () => {
     assert.ok(excerpt(`${'x '.repeat(500)}${written}`, query).excerpt.endsWith(written), query);
   }
 });
+
+test('a resource URI names one document, written one way', async () => {
+  const id = 'docs/a b%?#é';
+  const page = { id, canonicalUrl: 'https://product.test/a', sections: [section(null, 'text')] };
+  const site = await bundle('product', [page]);
+  const { resources } = contentProvider({ sources: () => [state(site)] });
+  const { resources: listed } = resources.list.page({
+    documents: [{ sourceId: 'product', documentId: id, title: 'A' }],
+  });
+  const uri = 'content://product/docs/a%20b%25%3F%23%C3%A9';
+  assert.deepEqual(listed, [{ uri, name: id, title: 'A', mimeType: 'application/json' }]);
+  assert.deepEqual(resources.read.args(uri), { source: 'product', document: id });
+  for (const other of [
+    'content://product/docs/a b',
+    'content://product/docs%2Fa',
+    'content://product/docs/%c3%a9',
+    'content://product/docs/%',
+    'content://product/docs/%FF',
+    'content://Product/docs/a',
+    'content://product/',
+    'content://product',
+    'other://product/docs/a',
+  ]) {
+    assert.equal(resources.read.args(other), undefined, other);
+  }
+});

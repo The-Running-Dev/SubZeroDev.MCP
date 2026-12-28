@@ -40,6 +40,20 @@ Code blocks are part of a section's `text` and are not returned a second time.
 
 Another revision is never returned in place of the one asked for.
 
+## Resources
+
+Every document the caller may see is a [resource](resources.md). `content_list` lists them, 50 at
+most a page, and `content_get` reads one.
+
+```text
+content://<sourceId>/<documentId>
+```
+
+Each segment of `documentId` between `/` is percent-encoded as `encodeURIComponent` does, and only
+that exact form names the resource. Its contents are the result of `content_get` as
+`application/json`: a document too long for one result has `nextCursor`, and the rest is read with
+the tool.
+
 ## Pages
 
 `content_list` and `content_search` take `limit`, 10 by default and 50 at most, and return fewer items

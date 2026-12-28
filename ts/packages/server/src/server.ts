@@ -7,6 +7,7 @@ import {
 import { hostAllowed, originAllowed, readBody } from './http.ts';
 import { createPipeline, type Hooks } from './pipeline.ts';
 import { answer, listed, separateArguments, type Call } from './protocol.ts';
+import { serveResources, toolBehind } from './resources.ts';
 import { checkStartup } from './startup.ts';
 import { serveEndpointOnStdio, type StdioHandle, type StdioStreams } from './stdio.ts';
 import type { Caller, Provider, ServerConfig } from './types.ts';
@@ -74,7 +75,16 @@ export function createMcpServer(options: McpServerOptions): McpServerHandle {
   const handler = createMcpHandler(
     (context: McpRequestContext) => {
       const call = context.authInfo?.extra?.call as Call;
-      const server = new Server(serverInfo, { capabilities: { tools: {} } });
+      const { resources } = call.endpoint;
+      const server = new Server(serverInfo, {
+        capabilities: { tools: {}, ...(resources ? { resources: {} } : {}) },
+      });
+      if (resources) {
+        serveResources(server, pipeline, call.endpoint, ({ signal }) => ({
+          call,
+          cancel: AbortSignal.any([signal, call.signal]),
+        }));
+      }
       server.setRequestHandler('tools/list', async () => ({
         tools: (await pipeline.visibleTools(call, call.signal)).map(listed),
       }));
@@ -139,7 +149,8 @@ export function createMcpServer(options: McpServerOptions): McpServerHandle {
       recorded: false,
     };
     const sent = isObject(separated.message) ? separated.message : {};
-    const isCall = sent.method === 'tools/call';
+    const behind = toolBehind(endpoint, sent.method);
+    const isCall = sent.method === 'tools/call' || behind !== undefined;
     const started = performance.now();
     running.add(stop);
     try {
@@ -152,7 +163,7 @@ export function createMcpServer(options: McpServerOptions): McpServerHandle {
       running.delete(stop);
       // The SDK answers some calls itself, without the handler above ever running.
       if (isCall && !call.recorded) {
-        const name = isObject(sent.params) ? String(sent.params.name) : '';
+        const name = behind ?? (isObject(sent.params) ? String(sent.params.name) : '');
         await pipeline.record(call, name, signal.aborted ? 'canceled' : 'rejected', started);
       }
     }

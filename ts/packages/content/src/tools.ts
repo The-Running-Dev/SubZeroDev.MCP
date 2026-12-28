@@ -297,6 +297,50 @@ function longest(value: string, fits: (start: string) => boolean): string {
   return cut(low);
 }
 
+const resourcePattern = /^content:\/\/([a-z][a-z0-9-]{0,63})\/(.+)$/s;
+
+const resourceUri = (sourceId: string, documentId: string) =>
+  `content://${sourceId}/${documentId.split('/').map(encodeURIComponent).join('/')}`;
+
+/** The arguments of `content_get` for a URI written exactly as `resourceUri` writes it. */
+function readArgs(uri: string): { source: string; document: string } | undefined {
+  const [, source, path] = resourcePattern.exec(uri) ?? [];
+  if (source === undefined || path === undefined) return undefined;
+  try {
+    const document = path.split('/').map(decodeURIComponent).join('/');
+    return resourceUri(source, document) === uri ? { source, document } : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Every document as a resource, listed by `content_list` and read by `content_get`. */
+const resources = {
+  list: {
+    tool: 'content_list',
+    args: (cursor: string | undefined) => ({
+      limit: 50,
+      ...(cursor === undefined ? {} : { cursor }),
+    }),
+    page: (result: Record<string, unknown>) => {
+      const { documents, nextCursor } = result as {
+        documents: { sourceId: string; documentId: string; title: string }[];
+        nextCursor?: string;
+      };
+      return {
+        resources: documents.map(({ sourceId, documentId, title }) => ({
+          uri: resourceUri(sourceId, documentId),
+          name: documentId,
+          title,
+          mimeType: 'application/json',
+        })),
+        ...(nextCursor === undefined ? {} : { nextCursor }),
+      };
+    },
+  },
+  read: { tool: 'content_get', args: readArgs },
+};
+
 export function contentProvider({ sources, visible, search = bm25Search }: ContentOptions) {
   /** The sources this caller may know of, in a fixed order. */
   const known = (call: ContentCall) =>
@@ -508,5 +552,5 @@ export function contentProvider({ sources, visible, search = bm25Search }: Conte
     },
   };
 
-  return { descriptor: contentDescriptor, handlers };
+  return { descriptor: contentDescriptor, handlers, resources };
 }

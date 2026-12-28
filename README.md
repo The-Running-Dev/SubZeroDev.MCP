@@ -5,7 +5,8 @@ Shared MCP tool contract, content bundle format and server packages for SubZeroD
 **Status:** the contract is drafted, the TypeScript contracts package checks the schema profile and
 computes the contract digest, the TypeScript server serves tools over HTTP and stdio, and conformance
 cases run against it over HTTP. The content bundle format is drafted, with vectors. A
-Docusaurus plugin writes it, and the content package reads and searches it and serves five tools. The
+Docusaurus plugin writes it, and the content package reads and searches it and serves five tools and the documents as read-only
+resources. The
 content host loads it from a site or a build folder and serves it over stdio or HTTP, and builds as
 a container image. No image is published and nothing is deployed.
 In .NET there is only a test that computes the digest vectors. There is no client or .NET package yet.
@@ -18,7 +19,7 @@ The contracts package and the Docusaurus plugin are on npm as 0.1.0; nothing els
 | [`contract`](contract/README.md) | Schemas, spec and vectors |
 | `ts/packages/contracts` | `@subzerodevelopment/mcp-contracts` |
 | `ts/packages/server` | `@subzerodevelopment/mcp-server` |
-| `ts/packages/content` | `@subzerodevelopment/mcp-content`: [bundle reader](contract/spec/content-bundle.md), [search](contract/spec/search.md) and [tools](contract/spec/content-tools.md) |
+| `ts/packages/content` | `@subzerodevelopment/mcp-content`: [bundle reader](contract/spec/content-bundle.md), [search](contract/spec/search.md) and [tools and resources](contract/spec/content-tools.md) |
 | [`ts/packages/docusaurus-plugin`](ts/packages/docusaurus-plugin/README.md) | `@subzerodevelopment/docusaurus-plugin-mcp-content` |
 | [`hosts/content-host`](hosts/content-host/README.md) | `@subzerodevelopment/mcp-content-host` |
 | [`conformance`](conformance/README.md) | Cases run over HTTP, their TypeScript host and synthetic tools |
