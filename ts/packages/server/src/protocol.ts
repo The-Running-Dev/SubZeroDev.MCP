@@ -35,9 +35,9 @@ export function answer(outcome: Outcome, correlationId: string) {
       structuredContent: outcome.structured,
     };
   }
-  const { code, retryable } = outcome;
+  const { code, retryable, paths } = outcome;
   const { category } = errorCodes[code];
-  const text = JSON.stringify({ error: { code, category, retryable, correlationId } });
+  const text = JSON.stringify({ error: { code, category, retryable, correlationId, paths } });
   return { content: [{ type: 'text' as const, text }], isError: true };
 }
 

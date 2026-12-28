@@ -2607,6 +2607,91 @@
     ]
   },
   {
+    "name": "input schema whose root may be null",
+    "error": "schema_outside_profile",
+    "config": {
+      "endpoints": [
+        {
+          "id": "main",
+          "path": "/mcp",
+          "access": {
+            "mode": "authenticated"
+          },
+          "providers": [
+            "fixture"
+          ],
+          "expose": [
+            "fixture_read"
+          ]
+        }
+      ]
+    },
+    "providers": [
+      {
+        "contractVersion": "1.0",
+        "provider": {
+          "id": "fixture",
+          "title": "fixture"
+        },
+        "tools": [
+          {
+            "name": "fixture_read",
+            "title": "fixture_read",
+            "description": "Tool fixture_read",
+            "inputSchema": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "read",
+            "permission": "fixture.read",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          },
+          {
+            "name": "fixture_write",
+            "title": "fixture_write",
+            "description": "Tool fixture_write",
+            "inputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {}
+            },
+            "effect": "write",
+            "permission": "fixture.write",
+            "output": {
+              "untrusted": false
+            },
+            "limits": {
+              "timeoutMs": 5000,
+              "maxResultBytes": 65536
+            }
+          }
+        ]
+      }
+    ],
+    "handlers": [
+      "fixture_read",
+      "fixture_write"
+    ]
+  },
+  {
     "name": "__proto__ declared as a property",
     "error": "schema_outside_profile",
     "config": {

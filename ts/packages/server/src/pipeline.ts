@@ -21,7 +21,7 @@ export interface Hooks {
 
 export type Outcome =
   | { kind: 'ok'; text: string; structured: Record<string, unknown> }
-  | { kind: 'error'; code: ErrorCode; retryable: boolean }
+  | { kind: 'error'; code: ErrorCode; retryable: boolean; paths?: string[] }
   | { kind: 'unknown_tool' };
 
 const hidden = { visible: false, permitted: false };
@@ -99,7 +99,7 @@ export function createPipeline({ policy, redact, audit = writeToStderr }: Hooks)
   /** The canonical form of a result that is well-formed and matches `outputSchema`. */
   function accept(tool: ExposedTool, value: unknown): string | undefined {
     const text = canonicalize(value);
-    return tool.validOutput(JSON.parse(text)) ? text : undefined;
+    return tool.checkOutput(JSON.parse(text)) ? undefined : text;
   }
 
   /** The handler's result as it will be sent, or `undefined` when it cannot be. */
@@ -151,9 +151,10 @@ export function createPipeline({ policy, redact, audit = writeToStderr }: Hooks)
     const verdict = tool ? await judge(exchange, tool, cancel) : hidden;
 
     // A write whose outcome is unknown is never marked safe to repeat.
-    const error = (code: ErrorCode): Outcome => ({
+    const error = (code: ErrorCode, paths: string[] = []): Outcome => ({
       kind: 'error',
       code,
+      ...(paths.length > 0 ? { paths } : {}),
       retryable:
         errorCodes[code].retryable &&
         (tool?.descriptor.effect === 'read' || code === 'rate_limited'),
@@ -163,7 +164,8 @@ export function createPipeline({ policy, redact, audit = writeToStderr }: Hooks)
     if (cancel.aborted) return error('canceled');
     if (!tool || !verdict.visible) return { kind: 'unknown_tool' };
     if (!verdict.permitted) return error('insufficient_scope');
-    if (!tool.validInput(args)) return error('invalid_arguments');
+    const paths = tool.checkInput(args);
+    if (paths) return error('invalid_arguments', paths);
 
     const answer = await run(exchange, tool, args as Record<string, unknown>, cancel);
     if ('code' in answer) return error(answer.code);

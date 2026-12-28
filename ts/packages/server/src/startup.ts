@@ -9,7 +9,7 @@ import {
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import { configSchema, providerSchema } from './schemas.ts';
 import type { EndpointConfig, Provider, Resources, ServerConfig, ToolHandler } from './types.ts';
-import { compileProfile, isObject } from './validate.ts';
+import { compileProfile, isObject, type Check } from './validate.ts';
 
 export type StartupCode =
   | 'access_mode_missing'
@@ -39,8 +39,8 @@ export class StartupError extends Error {
 export interface ExposedTool {
   descriptor: ToolDescriptor;
   handler: ToolHandler;
-  validInput: (value: unknown) => boolean;
-  validOutput: (value: unknown) => boolean;
+  checkInput: Check;
+  checkOutput: Check;
 }
 
 export interface Endpoint {
@@ -223,8 +223,8 @@ export function checkStartup(config: ServerConfig, providers: readonly Provider[
                 {
                   descriptor,
                   handler: handler as ToolHandler,
-                  validInput: compileProfile(descriptor.inputSchema),
-                  validOutput: compileProfile(descriptor.outputSchema),
+                  checkInput: compileProfile(descriptor.inputSchema),
+                  checkOutput: compileProfile(descriptor.outputSchema),
                 },
               ];
             }),

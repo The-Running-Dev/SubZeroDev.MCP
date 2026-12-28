@@ -1,4 +1,5 @@
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { Ajv2020 } from 'ajv/dist/2020.js';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
@@ -201,9 +202,33 @@ test('Host and Origin vectors', () => {
   }
 });
 
+test('only refused arguments are answered with paths', async () => {
+  const published = new Ajv2020({ strict: false }).compile(contract('schema/v1/error.schema.json'));
+  const bad = fixture();
+  const refused = await failure(bad.server, 'fixture_read', '{"n":"1"}');
+  assert.deepEqual(refused.paths, ['/n']);
+  assert.ok(published({ error: refused }), JSON.stringify(published.errors));
+  assert.deepEqual((await failure(bad.server, 'fixture_read', '{"more":1}')).paths, ['']);
+  assert.ok(!JSON.stringify(bad.records).includes('paths'));
+  for (const code of ['invalid_arguments', 'precondition_failed', 'conflict'] as const) {
+    const reported = fixture({
+      fixture_read: () => {
+        throw new ToolError(code);
+      },
+    });
+    const error = await failure(reported.server, 'fixture_read');
+    assert.deepEqual(
+      [error.code, error.category, error.retryable, 'paths' in error],
+      [code, errorCodes[code].category, false, false],
+    );
+  }
+});
+
 test('validation vectors', () => {
   for (const vector of contract('vectors/validation.json')) {
-    assert.equal(compileProfile(vector.schema)(vector.instance), vector.valid, vector.name);
+    const paths = compileProfile(vector.schema)(vector.instance);
+    assert.equal(paths === undefined, vector.valid, vector.name);
+    assert.deepEqual(paths, vector.paths, vector.name);
   }
 });
 

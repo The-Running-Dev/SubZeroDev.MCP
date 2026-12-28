@@ -12,9 +12,18 @@ const isScalar = (value: unknown) =>
   value === null || typeof value === 'string' || typeof value === 'boolean' || isNumber(value);
 const isUnique = (values: unknown[]) => new Set(values).size === values.length;
 
+// One type name, or a name and then "null".
+const isType = (value: unknown) =>
+  types.has(value as string) ||
+  (Array.isArray(value) &&
+    value.length === 2 &&
+    value[1] === 'null' &&
+    value[0] !== 'null' &&
+    types.has(value[0]));
+
 // `properties` and `items` hold schemas and are checked in `visit`.
 const keywords = new Map<string, (value: unknown) => boolean>([
-  ['type', (value) => typeof value === 'string' && types.has(value)],
+  ['type', isType],
   [
     'required',
     (value) =>

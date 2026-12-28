@@ -103,6 +103,12 @@ async function refused(client: Client, name: string, args: Record<string, unknow
   return error.code as string;
 }
 
+/** The `paths` of the error a call over HTTP is answered with. */
+async function refusedPaths(host: Host, name: string, args: string) {
+  const { message } = await post(host, callBody(name, args));
+  return JSON.parse(message.result.content[0].text).error.paths;
+}
+
 /** What a caller gets for a name that is not there for them, without the correlation ID. */
 async function unknown(host: Host, name: string, args?: string, extra?: ReturnType<typeof bearer>) {
   const { message } = await post(host, callBody(name, args), extra);
@@ -236,6 +242,17 @@ test('row 4: invalid input and hidden tools never reach a handler', async (t) =>
   assert.equal(outcomes.length, count);
   const refusals = ['invalid_arguments', 'unknown_tool', 'rejected'];
   assert.ok(outcomes.every((outcome) => refusals.includes(outcome)), outcomes.join());
+});
+
+test('invalid arguments are answered with where they fail', async (t) => {
+  const host = await startHost(t, scenario({ expose: ['synthetic_echo', 'synthetic_wait'] }));
+  for (const [name, args, paths] of [
+    ['synthetic_echo', '{}', ['/text']],
+    ['synthetic_echo', '{"text":1,"more":true}', ['', '/text']],
+    ['synthetic_wait', '{"ms":60001}', ['/ms']],
+  ] as const) {
+    assert.deepEqual(await refusedPaths(host, name, args), paths, args);
+  }
 });
 
 test('row 5: a public caller has only what the endpoint grants', async (t) => {

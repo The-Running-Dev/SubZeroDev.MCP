@@ -6,7 +6,23 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "type": { "enum": ["object", "array", "string", "number", "integer", "boolean", "null"] },
+    "type": {
+      "enum": [
+        "object",
+        "array",
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null",
+        ["object", "null"],
+        ["array", "null"],
+        ["string", "null"],
+        ["number", "null"],
+        ["integer", "null"],
+        ["boolean", "null"]
+      ]
+    },
     "properties": {
       "type": "object",
       "propertyNames": { "not": { "const": "__proto__" } },
