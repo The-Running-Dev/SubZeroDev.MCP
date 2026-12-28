@@ -6,6 +6,8 @@
   { "code": "not_found", "category": "not_found", "retryable": false },
   { "code": "revision_unavailable", "category": "precondition", "retryable": false },
   { "code": "cursor_expired", "category": "precondition", "retryable": false },
+  { "code": "precondition_failed", "category": "precondition", "retryable": false },
+  { "code": "conflict", "category": "conflict", "retryable": false },
   { "code": "idempotency_mismatch", "category": "conflict", "retryable": false },
   { "code": "rate_limited", "category": "limit", "retryable": true },
   { "code": "result_too_large", "category": "limit", "retryable": false },

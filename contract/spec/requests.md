@@ -95,6 +95,25 @@ A tool error sets `isError: true` and carries one text block: the JSON of
 `schema/v1/error.schema.json`. It carries **no `structuredContent`**, because a client that checks
 structured content against `outputSchema` would reject the error itself.
 
+When arguments fail `inputSchema`, the `invalid_arguments` error also has `paths`: JSON Pointers to
+where they fail, with `""` for the arguments themselves.
+
+| Failure | Path |
+|---|---|
+| A required member is missing | The member |
+| A member `additionalProperties` refuses | The object that holds it, so that no path holds a name the caller chose |
+| Any other keyword, or the integer range | The value |
+
+Every keyword applies wherever the value is of the kind it concerns, also where `type` or another
+keyword has already failed: all of them are reported, each path once, in the order of its UTF-16 code
+units. When more than 16 paths fail there are no `paths`, so an implementation can stop at the 17th.
+There are none either when the arguments have no RFC 8785 form, on an `invalid_arguments` that a
+handler reports, or on any other code.
+
 `vectors/errors.json` lists the codes with their category and `retryable`. On a write tool
 `retryable` is `false` for every error whose outcome is unknown, including `timeout` and
 `upstream_unavailable`. `not_found` answers both a missing item and a hidden one.
+
+A handler reports `precondition_failed` when the state it acts on does not allow the call, and
+`conflict` when the call clashes with another change. A client treats a code it does not know by its
+`category` and `retryable`, so a later version may add a code.

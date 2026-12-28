@@ -20,10 +20,12 @@ test('profile vectors', () => {
   }
 });
 
-type SchemaNode = { type?: string; properties?: Record<string, SchemaNode>; items?: SchemaNode };
+type SchemaNode = { type?: string | string[]; properties?: Record<string, SchemaNode>; items?: SchemaNode };
 // The one rule JSON Schema does not state: an integer stays within ±(2^53 − 1).
 const integersInRange = (node: SchemaNode, value: unknown): boolean => {
-  if (node.type === 'integer') return Number.isSafeInteger(value);
+  if (typeof value === 'number' && [node.type].flat().includes('integer')) {
+    return Number.isSafeInteger(value);
+  }
   if (node.items && Array.isArray(value)) {
     return value.every((item) => integersInRange(node.items!, item));
   }
@@ -38,7 +40,13 @@ const integersInRange = (node: SchemaNode, value: unknown): boolean => {
 
 test('validation vectors', () => {
   const plain = new Ajv2020({ strict: false, ownProperties: true });
-  type Case = { name: string; schema: SchemaNode; instance: unknown; valid: boolean };
+  type Case = {
+    name: string;
+    schema: SchemaNode;
+    instance: unknown;
+    valid: boolean;
+    paths?: string[];
+  };
   for (const item of vectors<Case>('validation')) {
     assert.ok(schema('profile')(item.schema), `${item.name}: schema outside the profile`);
     const validate = plain.compile(item.schema as AnySchema);
@@ -47,6 +55,10 @@ test('validation vectors', () => {
       validate(item.instance) === true &&
       integersInRange(item.schema, item.instance);
     assert.equal(valid, item.valid, item.name);
+    assert.equal(item.paths !== undefined, !item.valid, `${item.name}: paths of an invalid instance`);
+    const paths = item.paths ?? [];
+    assert.ok(paths.length <= 16, item.name);
+    assert.deepEqual(paths, [...new Set(paths)].sort(), item.name);
   }
 });
 
