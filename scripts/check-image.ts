@@ -18,6 +18,12 @@ function docker(...args: string[]) {
   return run.stdout.trim();
 }
 
+// The host says what is wrong on stderr.
+function logs(id: string) {
+  const run = spawnSync('docker', ['logs', id], { encoding: 'utf8' });
+  return `${run.stdout}${run.stderr}`;
+}
+
 const folder = mkdtempSync(join(tmpdir(), 'mcp-image-'));
 // The image's user is not the one that made these.
 const open = (path: string) => chmodSync(path, 0o755);
@@ -57,7 +63,7 @@ try {
       () => 0,
     );
   }
-  assert.equal(status, 200, `not ready\n${docker('logs', id)}`);
+  assert.equal(status, 200, 'not ready');
 
   const body =
     '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"content_list","arguments":{}}}';
@@ -83,8 +89,11 @@ try {
 
   assert.notEqual(docker('exec', id, 'id', '-u'), '0');
   docker('stop', '--time', '20', id);
-  assert.equal(docker('inspect', '--format', '{{.State.ExitCode}}', id), '0', docker('logs', id));
+  assert.equal(docker('inspect', '--format', '{{.State.ExitCode}}', id), '0');
   console.log('check-image: OK');
+} catch (error) {
+  if (id) console.error(logs(id));
+  throw error;
 } finally {
   if (id) docker('rm', '--force', id);
   rmSync(folder, { recursive: true, force: true });

@@ -16,6 +16,8 @@ export interface ListenOptions {
   headersTimeoutMs?: number;
   /** For a whole request to arrive. At least `headersTimeoutMs`. */
   requestTimeoutMs?: number;
+  /** How long a connection may go without a byte either way, as when an answer is not read. */
+  idleTimeoutMs?: number;
   /** Further connections are dropped. */
   maxConnections?: number;
   /** How long `close` waits for requests under way before it drops their connections. */
@@ -34,6 +36,7 @@ export async function listen(host: ContentHost, options: ListenOptions): Promise
     port,
     headersTimeoutMs = 10_000,
     requestTimeoutMs = 30_000,
+    idleTimeoutMs = 30_000,
     maxConnections = 256,
     graceMs = 5000,
   } = options;
@@ -46,6 +49,9 @@ export async function listen(host: ContentHost, options: ListenOptions): Promise
       connectionsCheckingInterval: Math.min(1000, headersTimeoutMs),
     },
     (incoming, outgoing) => {
+      // A request sent before the last one is answered has no connection to answer on yet. Node
+      // would hold any number of them, and their answers, for a client that reads none.
+      if (!outgoing.socket) return void incoming.socket.destroy();
       if (incoming.url?.split('?', 1)[0] !== readinessPath) return mcp(incoming, outgoing);
       // Answered for any Host: whoever probes it names the host by an address of its own, and it
       // says nothing that content_sources does not.
@@ -63,6 +69,7 @@ export async function listen(host: ContentHost, options: ListenOptions): Promise
     },
   );
   server.maxConnections = maxConnections;
+  server.timeout = idleTimeoutMs;
   server.listen(port, address);
   // Rejects when the address cannot be listened on.
   await once(server, 'listening');

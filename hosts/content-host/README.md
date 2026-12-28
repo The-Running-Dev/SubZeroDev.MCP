@@ -13,8 +13,9 @@ node hosts/content-host/dist/main.js --config host.json
 ```
 
 Without `--listen` it is started by an MCP client, which speaks to it over stdin and stdout. It
-writes its log and audit records to stderr. They hold no content, arguments or addresses. A startup error can name the
-configuration file or a setting.
+writes its log and audit records to stderr. They hold no content or arguments, and no address of a client or a site; with
+`--listen`, one line names the address listened on. A startup error can name the configuration file
+or a setting.
 
 ## HTTP
 
@@ -36,9 +37,12 @@ and `[::1]`, no `Origin` is accepted and a body has at most 65536 bytes. A reque
 `Origin` passes. `/ready` is answered for any `Host`, since a probe names the host by an address of
 its own.
 
-A request's headers have 10 seconds to arrive and the whole request 30 seconds. At most 256
-connections are held; further ones are dropped. On `SIGTERM` or `SIGINT` the host stops accepting,
-gives requests under way 5 seconds and exits. Windows ends the process without that.
+A request's headers have 10 seconds to arrive and the whole request 30 seconds. A connection with no
+byte either way for 30 seconds is dropped, and so is one that sends a request before the last one is
+answered. At most 256 connections are held; further ones are dropped, a probe of `/ready` among them,
+so limit clients in the proxy. On `SIGTERM` or `SIGINT` the host stops accepting, gives requests
+under way 5 seconds and exits. On Windows this happens for Ctrl+C; ending the process from outside
+does not let it.
 
 ## Container
 
@@ -49,8 +53,8 @@ docker build --file hosts/content-host/Dockerfile --tag subzerodev-content-host 
 docker run --rm --publish 127.0.0.1:3000:3000 --volume ./config:/config:ro subzerodev-content-host
 ```
 
-The image reads `/config/host.json`, listens on port 3000 and runs as the user `node`, which must be
-able to read what is mounted. It writes no files. A client that reaches it by another name than the
+The image reads `/config/host.json`, listens on port 3000 and runs as the user 1000, `node`, which
+must be able to read what is mounted. It writes no files. A client that reaches it by another name than the
 defaults needs that name in `http.allowedHosts`.
 
 No image is published. `node scripts/check-image.ts <image>` runs one over a small folder source and
@@ -86,7 +90,8 @@ checks that it becomes ready, answers, refuses a foreign `Host`, does not run as
 | `http.allowedOrigins` | Origins accepted in `Origin` | none |
 | `http.maxRequestBytes` | The longest request body | 65536 |
 
-The `http` settings apply only with `--listen`.
+The `http` settings are checked at every start. Without `--listen`, only `maxRequestBytes` has an
+effect: it also limits a line of stdio.
 
 An unknown member is refused. Nothing else gives the host an address: no tool takes one.
 

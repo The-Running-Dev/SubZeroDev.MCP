@@ -29,7 +29,8 @@ COPY --from=build /app/ts/packages/contracts/dist ts/packages/contracts/dist
 COPY --from=build /app/ts/packages/server/dist ts/packages/server/dist
 COPY --from=build /app/ts/packages/content/dist ts/packages/content/dist
 COPY --from=build /app/hosts/content-host/dist hosts/content-host/dist
-USER node
+# The user `node`, by number so that a runner can tell it is not root.
+USER 1000:1000
 EXPOSE 3000
 ENTRYPOINT ["node", "/app/hosts/content-host/dist/main.js"]
 # Every address of the container; what reaches it from outside is what is published.

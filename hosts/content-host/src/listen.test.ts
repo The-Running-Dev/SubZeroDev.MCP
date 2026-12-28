@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { request } from 'node:http';
+import { Agent, request } from 'node:http';
 import { connect } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -172,7 +172,8 @@ test('the host is ready only while a source has a snapshot it serves', async (t)
   assert.deepEqual(await ready(), [503, { ready: false }]);
 });
 
-test('a slow request is dropped, and so are connections past the limit', async (t) => {
+// Node's own limits would drop these too, but only after a minute or more.
+test('a slow request is dropped, and so are connections past the limit', { timeout: 10_000 }, async (t) => {
   const { port } = await served(t, {}, { headersTimeoutMs: 200, requestTimeoutMs: 400, maxConnections: 2 });
   const open = () => {
     const socket = connect(port, '127.0.0.1');
@@ -198,21 +199,72 @@ test('a slow request is dropped, and so are connections past the limit', async (
   assert.match(await body.closed, /^(HTTP\/1\.1 408|$)/);
 });
 
-test('closing drops what does not finish in time', async (t) => {
+const half = 'POST /mcp HTTP/1.1\r\nhost: localhost\r\ncontent-length: 50\r\n\r\n{';
+const probe = 'GET /ready HTTP/1.1\r\nhost: localhost\r\n\r\n';
+
+test('a connection that stands still is dropped', { timeout: 10_000 }, async (t) => {
+  const slow = { headersTimeoutMs: 60_000, requestTimeoutMs: 60_000, idleTimeoutMs: 200 };
+  const { port } = await served(t, {}, slow);
+  const socket = connect(port, '127.0.0.1');
+  socket.on('error', () => {});
+  t.after(() => socket.destroy());
+  const dropped = new Promise((done) => socket.on('close', done));
+  socket.write(half);
+  await dropped;
+});
+
+test('a request sent before the last one is answered ends the connection', { timeout: 10_000 }, async (t) => {
+  const { port } = await served(t);
+  const socket = connect(port, '127.0.0.1');
+  socket.on('error', () => {});
+  t.after(() => socket.destroy());
+  let received = '';
+  socket.on('data', (chunk) => (received += chunk));
+  const dropped = new Promise((done) => socket.on('close', done));
+  socket.write(probe.repeat(50));
+  await dropped;
+  assert.ok((received.match(/HTTP\/1\.1 /g)?.length ?? 0) <= 1, received);
+});
+
+test('requests sent one after another share a connection', async (t) => {
+  const { port } = await served(t);
+  const agent = new Agent({ keepAlive: true, maxSockets: 1 });
+  t.after(() => agent.destroy());
+  const ports = new Set<number>();
+  for (let count = 0; count < 25; count++) {
+    await new Promise<void>((resolve, reject) => {
+      const options = { host: '127.0.0.1', port, path: '/mcp', method: 'POST', agent };
+      const headers = { ...json, host: `localhost:${port}` };
+      const sent = request({ ...options, headers }, (answer) => {
+        ports.add(answer.socket.localPort!);
+        assert.equal(answer.statusCode, 200);
+        answer.resume().on('end', resolve);
+      });
+      sent.on('error', reject);
+      sent.end(listTools);
+    });
+  }
+  assert.equal(ports.size, 1);
+});
+
+test('closing drops what does not finish in time', { timeout: 10_000 }, async (t) => {
   const folder = temporary(t);
   const host = createContentHost({
     config: readConfig({ sources: [{ ...source, folder: 'build' }] }, folder),
     log: () => {},
   });
   await host.ready;
-  const listener = await listen(host, { address: '127.0.0.1', port: 0, graceMs: 100 });
+  const listener = await listen(host, { address: '127.0.0.1', port: 0, graceMs: 500 });
   const socket = connect(listener.port, '127.0.0.1');
   socket.on('error', () => {});
-  socket.write('POST /mcp HTTP/1.1\r\nhost: localhost\r\ncontent-length: 50\r\n\r\n{');
+  socket.write(half);
   await once(socket, 'connect');
   await new Promise((resolve) => setTimeout(resolve, 50));
   const dropped = new Promise((done) => socket.on('close', done));
+  const started = performance.now();
   await listener.close();
+  // The request under way is given its time first.
+  assert.ok(performance.now() - started >= 450);
   await dropped;
   await assert.rejects(fetch(`http://127.0.0.1:${listener.port}/ready`));
 });
