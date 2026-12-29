@@ -59,7 +59,7 @@ internal sealed class Pipeline(ContractServerOptions options)
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
     };
 
-    public static JsonElement NoArguments { get; } = JsonDocument.Parse("{}").RootElement.Clone();
+    public static JsonElement NoArguments { get; } = JsonElement.Parse("{}");
 
     public async Task<IReadOnlyList<ExposedTool>> VisibleTools(Exchange exchange, CancellationToken cancel)
     {
