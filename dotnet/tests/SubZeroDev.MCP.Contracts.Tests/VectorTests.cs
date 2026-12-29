@@ -10,7 +10,7 @@ public class VectorTests
         foreach (var vector in Vectors("canonicalization"))
         {
             using var input = JsonDocument.Parse(vector.GetProperty("input").GetString()!);
-            Assert.Equal(vector.GetProperty("canonical").GetString(), CanonicalJson.Write(input.RootElement));
+            Assert.Equal(vector.GetProperty("canonical").GetString(), CanonicalJson.Canonicalize(input.RootElement));
         }
     }
 
@@ -19,8 +19,37 @@ public class VectorTests
     {
         foreach (var vector in Vectors("digest"))
         {
-            Assert.Equal(vector.GetProperty("digest").GetString(), CanonicalJson.Digest(vector.GetProperty("tools")));
+            var tools = vector.GetProperty("tools").Deserialize<ToolDescriptor[]>(JsonSerializerOptions.Web)!
+                .Select(tool => tool.ToVisibleTool())
+                .ToArray();
+
+            Assert.Equal(vector.GetProperty("canonical").GetString(), ContractDigest.CanonicalToolSet(tools));
+            Assert.Equal(vector.GetProperty("digest").GetString(), ContractDigest.Compute(tools));
         }
+    }
+
+    [Fact]
+    public void ProfileVectors()
+    {
+        foreach (var vector in Vectors("profile"))
+        {
+            var found = SchemaProfile.Violations(vector.GetProperty("schema"));
+
+            Assert.True(
+                vector.GetProperty("valid").GetBoolean() == (found.Count == 0),
+                $"{vector.GetProperty("name").GetString()}: {string.Join(", ", found)}");
+        }
+    }
+
+    [Fact]
+    public void ErrorVectors()
+    {
+        var expected = Vectors("errors").Select(vector => (
+            vector.GetProperty("code").GetString()!,
+            vector.GetProperty("category").GetString()!,
+            vector.GetProperty("retryable").GetBoolean()));
+
+        Assert.Equal(expected, ErrorCodes.All.Select(code => (code.Code, code.Category, code.Retryable)));
     }
 
     private static JsonElement[] Vectors(string name)

@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <ProjectReference Include="..\..\src\SubZeroDev.MCP.Contracts\SubZeroDev.MCP.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>
@@ -14,8 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="..\..\..\contract\vectors\canonicalization.json" Link="vectors\canonicalization.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\..\contract\vectors\digest.json" Link="vectors\digest.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\..\contract\vectors\canonicalization.json;..\..\..\contract\vectors\digest.json;..\..\..\contract\vectors\errors.json;..\..\..\contract\vectors\profile.json" Link="vectors\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
