@@ -58,4 +58,8 @@ Tool names on both servers already follow the contract's rule.
   cases check none.
 - No case can run against a server that is not built for the driver.
 - The server cases run over HTTP only. Each server tests stdio itself.
-- The content cases run against the TypeScript server only: there is no .NET content package.
+- A cursor that a client has altered may be refused by one server and read by the other: the
+  TypeScript server decodes base64 leniently, and the .NET server does not.
+- The search vectors hold no character from a recent Unicode version, where the two runtimes differ.
+  The .NET package also counts combining marks by the runtime's version, which may be older than that
+  of its ICU.

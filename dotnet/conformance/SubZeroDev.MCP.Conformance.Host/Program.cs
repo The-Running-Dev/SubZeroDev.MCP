@@ -1,7 +1,7 @@
-// The .NET conformance host. conformance/README.md says what any host does. It serves no content
-// sources: the .NET content package does not exist yet.
+// The .NET conformance host. conformance/README.md says what any host does.
 
 using System.Globalization;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Builder;
@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using SubZeroDev.MCP.Content;
 using SubZeroDev.MCP.Contracts;
 using SubZeroDev.MCP.Server;
 
@@ -19,11 +20,6 @@ var json = new JsonSerializerOptions(JsonSerializerOptions.Web)
     DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
 };
 var scenario = JsonSerializer.Deserialize<Scenario>(await File.ReadAllTextAsync(args[0]), json)!;
-if (scenario.Content is not null)
-{
-    throw new NotSupportedException("This host serves no content sources");
-}
-
 var gate = new Lock();
 List<CallNote> calls = [];
 List<AuditRecord> audit = [];
@@ -46,6 +42,22 @@ var providers = scenario.Providers.Select(descriptor => new Provider
     Handlers = (scenario.Handlers ?? Synthetic.Names(descriptor)).Distinct()
         .ToDictionary(name => name, Noted),
 }).ToList();
+
+IReadOnlyList<(string? Permission, SourceState State)> sources = [];
+
+if (scenario.Content is not null)
+{
+    sources = await Load(scenario.Content);
+    providers.Add(ContentProvider.Create(new ContentOptions
+    {
+        Sources = () => [.. sources.Select(source => source.State)],
+        Visible = (sourceId, call) =>
+        {
+            var needed = sources.FirstOrDefault(source => source.State.SourceId == sourceId).Permission;
+            return needed is null || call.Caller.Permissions.Contains(needed);
+        },
+    }));
+}
 
 ToolPolicy? policy = scenario.Policy switch
 {
@@ -88,6 +100,28 @@ catch (StartupException error)
     return 1;
 }
 
+// Reads each bundle with the content package's own reader.
+static async Task<IReadOnlyList<(string? Permission, SourceState State)>> Load(IReadOnlyList<ContentSource> content)
+{
+    var loaded = new List<(string? Permission, SourceState State)>();
+    foreach (var source in content)
+    {
+        if (source.Snapshot is not { } snapshot)
+        {
+            loaded.Add((source.Permission, new SourceState(source.SourceId)));
+            continue;
+        }
+
+        var files = snapshot.Documents.ToDictionary(file => $"docs/{file.Key}.json", file => file.Value);
+        files.Add("manifest.json", snapshot.Manifest);
+        var bundle = await BundleReader.ReadAsync((path, _) =>
+            ValueTask.FromResult(files.TryGetValue(path, out var text) ? Encoding.UTF8.GetBytes(text) : null));
+        loaded.Add((source.Permission, new SourceState(source.SourceId, new ActiveSnapshot(bundle, snapshot.VerifiedAt, snapshot.Stale))));
+    }
+
+    return loaded;
+}
+
 static WebApplicationBuilder Listener()
 {
     var builder = WebApplication.CreateBuilder();
@@ -105,8 +139,26 @@ await using var mcp = serving.Build();
 mcp.UseContractMcpServer();
 
 await using var control = Listener().Build();
+// A GET answers with what was noted; a POST replaces the content sources.
 control.Run(async context =>
 {
+    if (HttpMethods.IsPost(context.Request.Method))
+    {
+        try
+        {
+            // The driver names no content type, which the request extensions insist on.
+            var content = await JsonSerializer.DeserializeAsync<List<ContentSource>>(context.Request.Body, json);
+            sources = await Load(content!);
+        }
+        catch (Exception error) when (error is BundleException or JsonException)
+        {
+            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            await context.Response.WriteAsync(error.Message);
+        }
+
+        return;
+    }
+
     byte[] events;
     lock (gate)
     {
@@ -133,7 +185,11 @@ internal sealed record Scenario(
     IReadOnlyList<string>? Handlers,
     IReadOnlyList<Held>? Tokens,
     string? Policy,
-    JsonElement? Content);
+    IReadOnlyList<ContentSource>? Content);
+
+internal sealed record Snapshot(string Manifest, Dictionary<string, string> Documents, string VerifiedAt, bool Stale);
+
+internal sealed record ContentSource(string SourceId, string? Permission, Snapshot? Snapshot);
 
 internal sealed class CallNote(string tool, JsonElement arguments)
 {

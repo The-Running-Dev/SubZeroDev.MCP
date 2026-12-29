@@ -1,7 +1,8 @@
 # SubZeroDev.MCP.Contracts
 
 Types and rules of the SubZeroDev MCP contract: canonical JSON, the contract digest, the schema
-profile and the error codes. It depends on the .NET base class library only. The
+profile, the error codes and the types of a provider of tools and resources. It depends on the .NET
+base class library only. The
 [contract](https://github.com/The-Running-Dev/SubZeroDev.MCP/tree/main/contract) holds the schemas,
 spec and test vectors.
 

@@ -11,6 +11,9 @@ A token is a longest run of characters of the general categories L, M and N. A c
 mark. Nothing is stemmed and no word is left out. A run longer than 256 code points is split into
 tokens of 256.
 
+The character properties, the case mapping and NFKC are those of the Unicode version of the server's
+runtime, so servers may split or match differently a character that a recent version added.
+
 Before NFKC, a run of more than 30 combining marks (general category M, and U+FF9E and U+FF9F) is
 cut to its first 30.
 

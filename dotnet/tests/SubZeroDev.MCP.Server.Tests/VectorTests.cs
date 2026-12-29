@@ -1,4 +1,5 @@
 using System.Text.Json;
+using SubZeroDev.MCP.Contracts;
 
 namespace SubZeroDev.MCP.Server.Tests;
 
