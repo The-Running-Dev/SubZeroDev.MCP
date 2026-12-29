@@ -11,7 +11,8 @@ content host loads it from a site or a build folder and serves it over stdio or 
 a container image. No image is published and nothing is deployed.
 In .NET there are contracts, server and content packages, none published. The .NET server passes the
 server conformance cases and, with the .NET content package, the content cases over HTTP. There is no
-.NET content host and no client yet.
+.NET content host yet. There are TypeScript and .NET clients for HTTP, none published, each tested
+against both servers.
 The contracts package and the Docusaurus plugin are on npm as 0.1.0; nothing else is published.
 
 ## Layout
@@ -23,11 +24,13 @@ The contracts package and the Docusaurus plugin are on npm as 0.1.0; nothing els
 | `ts/packages/server` | `@subzerodevelopment/mcp-server` |
 | `ts/packages/content` | `@subzerodevelopment/mcp-content`: [bundle reader](contract/spec/content-bundle.md), [search](contract/spec/search.md) and [tools and resources](contract/spec/content-tools.md) |
 | [`ts/packages/docusaurus-plugin`](ts/packages/docusaurus-plugin/README.md) | `@subzerodevelopment/docusaurus-plugin-mcp-content` |
+| [`ts/packages/client`](ts/packages/client/README.md) | `@subzerodevelopment/mcp-client` |
 | [`hosts/content-host`](hosts/content-host/README.md) | `@subzerodevelopment/mcp-content-host` |
 | [`conformance`](conformance/README.md) | Cases run over HTTP, their TypeScript host and synthetic tools |
 | [`dotnet/src/SubZeroDev.MCP.Contracts`](dotnet/src/SubZeroDev.MCP.Contracts/README.md) | The .NET contracts package |
 | [`dotnet/src/SubZeroDev.MCP.Server`](dotnet/src/SubZeroDev.MCP.Server/README.md) | The .NET server package, for ASP.NET Core and stdio |
 | [`dotnet/src/SubZeroDev.MCP.Content`](dotnet/src/SubZeroDev.MCP.Content/README.md) | The .NET content package: bundle reader, search and tools |
+| [`dotnet/src/SubZeroDev.MCP.Client`](dotnet/src/SubZeroDev.MCP.Client/README.md) | The .NET client package |
 | `dotnet/conformance` | The .NET conformance host |
 | `scripts` | Repository checks |
 

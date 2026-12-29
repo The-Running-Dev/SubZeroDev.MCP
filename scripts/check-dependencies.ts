@@ -47,6 +47,8 @@ export const dotnetRules: Record<string, string[]> = {
   'SubZeroDev.MCP.Content': ['SubZeroDev.MCP.Contracts'],
   // The adapter reaches the SDK and ASP.NET Core. Neither Platform nor a client belongs here.
   'SubZeroDev.MCP.Server': ['SubZeroDev.MCP.Contracts', 'ModelContextProtocol.AspNetCore', 'Microsoft.AspNetCore.App'],
+  // A caller's side of the contract. It never reaches the server package.
+  'SubZeroDev.MCP.Client': ['SubZeroDev.MCP.Contracts', 'ModelContextProtocol.Core'],
 };
 
 const workspaces = ['ts/packages/*', 'hosts/*'];

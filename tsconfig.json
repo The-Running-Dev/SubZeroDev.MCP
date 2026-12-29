@@ -4,6 +4,7 @@
     { "path": "ts/packages/contracts" },
     { "path": "ts/packages/server" },
     { "path": "ts/packages/content" },
+    { "path": "ts/packages/client" },
     { "path": "ts/packages/docusaurus-plugin" },
     { "path": "hosts/content-host" }
   ]

@@ -3,11 +3,13 @@
     <Project Path="conformance/SubZeroDev.MCP.Conformance.Host/SubZeroDev.MCP.Conformance.Host.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/SubZeroDev.MCP.Client/SubZeroDev.MCP.Client.csproj" />
     <Project Path="src/SubZeroDev.MCP.Content/SubZeroDev.MCP.Content.csproj" />
     <Project Path="src/SubZeroDev.MCP.Contracts/SubZeroDev.MCP.Contracts.csproj" />
     <Project Path="src/SubZeroDev.MCP.Server/SubZeroDev.MCP.Server.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/SubZeroDev.MCP.Client.Tests/SubZeroDev.MCP.Client.Tests.csproj" />
     <Project Path="tests/SubZeroDev.MCP.Content.Tests/SubZeroDev.MCP.Content.Tests.csproj" />
     <Project Path="tests/SubZeroDev.MCP.Contracts.Tests/SubZeroDev.MCP.Contracts.Tests.csproj" />
     <Project Path="tests/SubZeroDev.MCP.Server.Tests/SubZeroDev.MCP.Server.Tests.csproj" />

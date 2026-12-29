@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <ProjectReference Include="..\..\src\SubZeroDev.MCP.Client\SubZeroDev.MCP.Client.csproj" />
+    <!-- The server the tests start, unless CONFORMANCE_HOST names another. Built, not referenced. -->
+    <ProjectReference Include="..\..\conformance\SubZeroDev.MCP.Conformance.Host\SubZeroDev.MCP.Conformance.Host.csproj" ReferenceOutputAssembly="false" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="ConformanceHost" Value="$(MSBuildThisFileDirectory)..\..\conformance\SubZeroDev.MCP.Conformance.Host\bin\$(Configuration)\$(TargetFramework)\SubZeroDev.MCP.Conformance.Host.dll" />
+    <None Include="..\..\..\conformance\synthetic\provider.json;..\..\..\contract\vectors\content-tools.json" Link="vectors\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
