@@ -23,9 +23,12 @@ Code blocks are part of a section's `text` and are not returned a second time.
 
 - A source the caller may not see is answered like one that does not exist, and its documents are not
   counted, listed or searched.
+- `content_sources` gives `sourceId` and `available` for each source. For an available one it also
+  gives `snapshotId`, `siteUrl`, `baseUrl`, `locale`, `documentCount`, `verifiedAt` and `stale`.
 - A source with no active snapshot is listed by `content_sources` with `available` `false`. Naming it
   gives `source_unverified`. A request for all sources leaves it out, and gives `source_unverified`
-  when no source the caller may see has a snapshot.
+  when the caller may see sources and none of them has a snapshot. A caller who may see no source
+  gets an empty result.
 - One call reads one set of snapshots.
 
 ## Documents
@@ -61,6 +64,8 @@ when more would pass the result limit. `content_get` returns whole sections whil
 too large for one result is split between characters, its text first and then its links, and the parts
 after the first have `continued` `true`. `nextCursor` is present while something is left.
 `content_sections` has no cursor: an outline that does not fit is cut and has `truncated` `true`.
+`content_get` has `truncated` `true` while something is left. Both give sections in the order of the
+document, whatever the order of `anchors`.
 The [limits of a bundle](content-bundle.md#limits) keep every single item small enough for a result.
 
 A cursor belongs to the tool, the arguments other than `limit`, and the snapshots it was made from.

@@ -1,5 +1,6 @@
 // The TypeScript conformance host. conformance/README.md says what any host does.
 
+import { contentProvider, readBundle, type SourceState } from '@subzerodevelopment/mcp-content';
 import {
   createMcpServer,
   StartupError,
@@ -12,7 +13,7 @@ import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
 import { createServer, type RequestListener } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import type { Events, Scenario } from '../driver.ts';
+import type { ContentSource, Events, Scenario } from '../driver.ts';
 import { handlers } from '../synthetic/provider.ts';
 
 const scenario = JSON.parse(readFileSync(process.argv[2]!, 'utf8')) as Scenario;
@@ -35,6 +36,40 @@ const providers = scenario.providers.map((descriptor) => ({
     ]),
   ),
 })) as Provider[];
+
+let sources: { permission: string | undefined; state: SourceState }[] = [];
+
+/** Reads each bundle with the content package's own reader. */
+async function load(content: ContentSource[]): Promise<void> {
+  sources = await Promise.all(
+    content.map(async ({ sourceId, permission, snapshot }) => {
+      if (!snapshot) return { permission, state: { sourceId } };
+      const { manifest, documents, verifiedAt, stale } = snapshot;
+      const files = new Map([
+        ['manifest.json', manifest],
+        ...Object.entries(documents).map(([hex, text]) => [`docs/${hex}.json`, text] as const),
+      ]);
+      const bundle = await readBundle(async (path) => {
+        const text = files.get(path);
+        return text === undefined ? undefined : Buffer.from(text);
+      });
+      return { permission, state: { sourceId, active: { bundle, verifiedAt, stale } } };
+    }),
+  );
+}
+
+if (scenario.content) {
+  await load(scenario.content);
+  providers.push(
+    contentProvider({
+      sources: () => sources.map((source) => source.state),
+      visible: (sourceId, { caller }) => {
+        const needed = sources.find((source) => source.state.sourceId === sourceId)?.permission;
+        return needed === undefined || caller.permissions.includes(needed);
+      },
+    }),
+  );
+}
 
 const policies: Record<string, McpServerOptions['policy']> = {
   show_all: (caller, tool) => ({
@@ -67,7 +102,18 @@ try {
     audit: (record) => void events.audit.push(record),
   });
   const url = await listen(toNodeListener(server));
-  const control = await listen((_request, response) => response.end(JSON.stringify(events)));
+  // A GET answers with what was noted; a POST replaces the content sources.
+  const control = await listen(async (request, response) => {
+    if (request.method !== 'POST') return void response.end(JSON.stringify(events));
+    try {
+      const chunks: Buffer[] = [];
+      for await (const chunk of request) chunks.push(chunk as Buffer);
+      await load(JSON.parse(Buffer.concat(chunks).toString('utf8')) as ContentSource[]);
+      response.end();
+    } catch (error) {
+      response.writeHead(500).end(String(error));
+    }
+  });
   process.stdout.write(`${JSON.stringify({ url, control })}\n`);
   // The driver ends stdin to stop the host.
   process.stdin.on('end', () => process.exit(0)).resume();

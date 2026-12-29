@@ -13,6 +13,7 @@ import {
   callBody,
   connect,
   post,
+  refused,
   startHost,
   startupError,
   until,
@@ -23,11 +24,6 @@ import {
 
 const load = (path: string) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const provider = load('./synthetic/provider.json');
-const errorCatalogue = load('../contract/vectors/errors.json') as {
-  code: string;
-  category: string;
-  retryable: boolean;
-}[];
 
 const everyTool: string[] = provider.tools.map((tool: ToolDescriptor) => tool.name);
 const readTools = everyTool.filter((name) => name !== 'synthetic_note');
@@ -85,22 +81,6 @@ async function visible(client: Client): Promise<VisibleTool[]> {
     effect: tool.annotations?.readOnlyHint === true ? 'read' : 'write',
     untrusted: tool._meta?.['subzerodev/untrusted'] !== false,
   }));
-}
-
-/** The code of a tool error, checked against the catalogue. */
-async function refused(client: Client, name: string, args: Record<string, unknown> = {}) {
-  const result = await client.callTool({ name, arguments: args });
-  assert.equal(result.isError, true, name);
-  assert.equal(result.structuredContent, undefined, name);
-  assert.equal((result.content as unknown[]).length, 1, name);
-  assert.ok(!JSON.stringify(result).includes('private detail'), name);
-  const [block] = result.content as { type: string; text: string }[];
-  const { error } = JSON.parse(block!.text);
-  const listed = errorCatalogue.find((entry) => entry.code === error.code)!;
-  assert.equal(error.category, listed.category, error.code);
-  assert.equal(error.retryable, listed.retryable, error.code);
-  assert.ok(error.correlationId, error.code);
-  return error.code as string;
 }
 
 /** The `paths` of the error a call over HTTP is answered with. */
