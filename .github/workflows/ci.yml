@@ -33,6 +33,28 @@ jobs:
       - run: dotnet test
         working-directory: dotnet
 
+  # The server's conformance cases, run against the .NET host.
+  dotnet-conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: dotnet build conformance/SubZeroDev.MCP.Conformance.Host --output "$RUNNER_TEMP/host"
+        working-directory: dotnet
+      - run: CONFORMANCE_HOST="[\"dotnet\",\"$RUNNER_TEMP/host/SubZeroDev.MCP.Conformance.Host.dll\"]" node --test conformance/cases.test.ts
+
   # Builds the content host's image and runs it. Nothing is pushed.
   image:
     runs-on: ubuntu-latest

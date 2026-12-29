@@ -57,3 +57,5 @@ Tool names on both servers already follow the contract's rule.
 - [Content tools](spec/content-tools.md) gives no order for `content_sources` or `content_list`, so the
   cases check none.
 - No case can run against a server that is not built for the driver.
+- The server cases run over HTTP only. Each server tests stdio itself.
+- The content cases run against the TypeScript server only: there is no .NET content package.
