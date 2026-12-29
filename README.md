@@ -9,8 +9,9 @@ Docusaurus plugin writes it, and the content package reads and searches it and s
 resources. The
 content host loads it from a site or a build folder and serves it over stdio or HTTP, and builds as
 a container image. No image is published and nothing is deployed.
-In .NET there are contracts and server packages, neither published. The .NET server passes the server
-conformance cases over HTTP and serves no content yet. There is no client yet.
+In .NET there are contracts, server and content packages, none published. The .NET server passes the
+server conformance cases and, with the .NET content package, the content cases over HTTP. There is no
+.NET content host and no client yet.
 The contracts package and the Docusaurus plugin are on npm as 0.1.0; nothing else is published.
 
 ## Layout
@@ -26,6 +27,7 @@ The contracts package and the Docusaurus plugin are on npm as 0.1.0; nothing els
 | [`conformance`](conformance/README.md) | Cases run over HTTP, their TypeScript host and synthetic tools |
 | [`dotnet/src/SubZeroDev.MCP.Contracts`](dotnet/src/SubZeroDev.MCP.Contracts/README.md) | The .NET contracts package |
 | [`dotnet/src/SubZeroDev.MCP.Server`](dotnet/src/SubZeroDev.MCP.Server/README.md) | The .NET server package, for ASP.NET Core and stdio |
+| [`dotnet/src/SubZeroDev.MCP.Content`](dotnet/src/SubZeroDev.MCP.Content/README.md) | The .NET content package: bundle reader, search and tools |
 | `dotnet/conformance` | The .NET conformance host |
 | `scripts` | Repository checks |
 

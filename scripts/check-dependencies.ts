@@ -43,6 +43,8 @@ export const rules: Record<string, Rule> = {
 /** The same for the .NET projects of dotnet/src: what each may reference, by package or project name. */
 export const dotnetRules: Record<string, string[]> = {
   'SubZeroDev.MCP.Contracts': [],
+  // Content reads bundles and answers tools. A server installs it; it needs none.
+  'SubZeroDev.MCP.Content': ['SubZeroDev.MCP.Contracts'],
   // The adapter reaches the SDK and ASP.NET Core. Neither Platform nor a client belongs here.
   'SubZeroDev.MCP.Server': ['SubZeroDev.MCP.Contracts', 'ModelContextProtocol.AspNetCore', 'Microsoft.AspNetCore.App'],
 };

@@ -6,6 +6,7 @@ using System.Threading.Channels;
 using ModelContextProtocol;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
+using SubZeroDev.MCP.Contracts;
 
 namespace SubZeroDev.MCP.Server;
 

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Description>The SubZeroDev.MCP content tools: a verified content bundle, its search and five read tools, as a provider a server can install.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/The-Running-Dev/SubZeroDev.MCP</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SubZeroDev.MCP.Contracts\SubZeroDev.MCP.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SubZeroDev.MCP.Content.Tests" />
+    <!-- The descriptor is the contract's own file, so the two cannot differ. -->
+    <EmbeddedResource Include="..\..\..\contract\vectors\content-tools.json" LogicalName="content-tools.json" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

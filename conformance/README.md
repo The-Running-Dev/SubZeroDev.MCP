@@ -2,8 +2,8 @@
 
 One set of cases, run over HTTP against a server implementation. `npm test` runs them against the
 TypeScript host. `CONFORMANCE_HOST`, a JSON array holding a command and its arguments, names another.
-[`../dotnet/conformance`](../dotnet/conformance) holds the .NET host, which CI runs the server cases against.
-It serves no content sources, so the content cases do not run against it.
+[`../dotnet/conformance`](../dotnet/conformance) holds the .NET host, which CI runs the server and content cases
+against.
 [`cases.test.ts`](cases.test.ts) holds the cases of the server, [`content/cases.test.ts`](content/cases.test.ts)
 those of the content tools and resources, and [`driver.ts`](driver.ts) the types.
 
