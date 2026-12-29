@@ -33,7 +33,8 @@ jobs:
       - run: dotnet test
         working-directory: dotnet
 
-  # The server's conformance cases, run against the .NET host.
+  # The server's conformance cases, run against the .NET host, and each client against the other
+  # language's server. The other two pairs run in `tests` and `dotnet`.
   dotnet-conformance:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -55,6 +56,9 @@ jobs:
         working-directory: dotnet
       - run: CONFORMANCE_HOST="[\"dotnet\",\"$RUNNER_TEMP/host/SubZeroDev.MCP.Conformance.Host.dll\"]" node --test conformance/cases.test.ts
       - run: CONFORMANCE_HOST="[\"dotnet\",\"$RUNNER_TEMP/host/SubZeroDev.MCP.Conformance.Host.dll\"]" node --test conformance/content/cases.test.ts
+      - run: CONFORMANCE_HOST="[\"dotnet\",\"$RUNNER_TEMP/host/SubZeroDev.MCP.Conformance.Host.dll\"]" node --test conformance/client.test.ts
+      - run: CONFORMANCE_HOST="[\"node\",\"$GITHUB_WORKSPACE/conformance/hosts/ts.ts\"]" dotnet test --project tests/SubZeroDev.MCP.Client.Tests
+        working-directory: dotnet
 
   # Builds the content host's image and runs it. Nothing is pushed.
   image:

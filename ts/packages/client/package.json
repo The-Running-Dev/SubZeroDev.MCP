@@ -1,0 +1,24 @@
+{
+  "name": "@subzerodevelopment/mcp-client",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Client for the SubZeroDev MCP contract",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@subzerodevelopment/mcp-contracts": "0.1.0"
+  }
+}

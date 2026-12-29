@@ -7,6 +7,7 @@ COPY package.json package-lock.json ./
 COPY ts/packages/contracts/package.json ts/packages/contracts/
 COPY ts/packages/server/package.json ts/packages/server/
 COPY ts/packages/content/package.json ts/packages/content/
+COPY ts/packages/client/package.json ts/packages/client/
 COPY ts/packages/docusaurus-plugin/package.json ts/packages/docusaurus-plugin/
 COPY hosts/content-host/package.json hosts/content-host/
 
