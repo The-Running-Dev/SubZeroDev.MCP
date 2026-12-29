@@ -88,3 +88,52 @@ test('refuses a changed workspace list', (t) => {
   const found = repository(t, { 'package.json': { workspaces: ['elsewhere/*'] } });
   assert.equal(found.length, 1);
 });
+
+const project = (body: string, sdk = 'Microsoft.NET.Sdk') => ({
+  'dotnet/src/SubZeroDev.MCP.Contracts/SubZeroDev.MCP.Contracts.csproj': `<Project Sdk="${sdk}">${body}</Project>`,
+});
+
+test('refuses any reference of the .NET contracts project', (t) => {
+  const found = repository(t, {
+    ...project(
+      '<!-- <PackageReference Include="Commented" /> -->' +
+        '<ItemGroup><PackageReference Version="1.0.0" Include="Serilog" />' +
+        '<FrameworkReference Include="Microsoft.AspNetCore.App" />' +
+        "<ProjectReference Include='..\\Other\\Other.csproj' /></ItemGroup>",
+    ),
+  });
+  const where = 'dotnet/src/SubZeroDev.MCP.Contracts/SubZeroDev.MCP.Contracts.csproj';
+  assert.deepEqual(found, [
+    `${where}: may not reference Serilog`,
+    `${where}: may not reference Microsoft.AspNetCore.App`,
+    `${where}: may not reference Other`,
+  ]);
+});
+
+test('refuses a .NET reference that comes in another way', (t) => {
+  assert.equal(repository(t, project('', 'Microsoft.NET.Sdk.Web')).length, 1);
+  assert.equal(repository(t, project('<Import Project="x.props" />')).length, 1);
+  const shared = '<Project><ItemGroup><PackageReference Include="Serilog" /></ItemGroup></Project>';
+  assert.deepEqual(repository(t, { 'dotnet/Directory.Build.props': shared }), [
+    'dotnet/Directory.Build.props: may not reference Serilog',
+  ]);
+});
+
+test('refuses a shared .NET reference wherever MSBuild would pick it up', (t) => {
+  const reference = (element: string, extra = '') =>
+    `<Project><ItemGroup><${element} ${extra}Include="Serilog" /></ItemGroup></Project>`;
+  for (const [file, content] of [
+    ['Directory.Build.targets', reference('PackageReference')],
+    ['dotnet/src/Directory.Build.props', reference('PackageReference')],
+    ['dotnet/src/Directory.Build.targets', reference('PackageReference')],
+    ['dotnet/Directory.Packages.props', reference('GlobalPackageReference')],
+    ['dotnet/Directory.Build.props', reference('PackageReference', `Condition="'$(A.Length)' > '0'" `)],
+  ] as const) {
+    assert.deepEqual(repository(t, { [file]: content }), [`${file}: may not reference Serilog`], file);
+  }
+});
+
+test('refuses a .NET project with no rule', (t) => {
+  const found = repository(t, { 'dotnet/src/Surprise/Surprise.csproj': '<Project />' });
+  assert.deepEqual(found, ['dotnet/src/Surprise: has no dependency rule in scripts/check-dependencies.ts']);
+});

@@ -40,6 +40,11 @@ export const rules: Record<string, Rule> = {
   },
 };
 
+/** The same for the .NET projects of dotnet/src: what each may reference, by package or project name. */
+export const dotnetRules: Record<string, string[]> = {
+  'SubZeroDev.MCP.Contracts': [],
+};
+
 const workspaces = ['ts/packages/*', 'hosts/*'];
 const fields = ['dependencies', 'optionalDependencies', 'peerDependencies', 'devDependencies'] as const;
 type Manifest = { name?: string; workspaces?: string[] } & {
@@ -105,6 +110,47 @@ function checkPackage(root: string, directory: string, rule: Rule): string[] {
   return violations;
 }
 
+// A reference in a shared props or targets file would reach every project, so none is allowed there.
+function checkDotnet(root: string): string[] {
+  const violations: string[] = [];
+  const check = (file: string, allowed: string[]) => {
+    const xml = readFileSync(join(root, file), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    for (const [, sdk] of xml.matchAll(/<Project\b[^>]*?\bSdk\s*=\s*["']([^"']*)["']/g)) {
+      if (sdk !== 'Microsoft.NET.Sdk') violations.push(`${file}: may not use the SDK ${sdk}`);
+    }
+    if (/<(Import|Sdk)\b/.test(xml)) violations.push(`${file}: may not import another project file or SDK`);
+    // An attribute value may hold ">", as a Condition often does, so quoted text is passed over whole.
+    const references =
+      /<(?:GlobalPackageReference|PackageReference|ProjectReference|FrameworkReference|Reference)\b(?:[^>"']|"[^"]*"|'[^']*')*?\sInclude\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+    for (const [, double, single] of xml.matchAll(references)) {
+      const include = double ?? single;
+      const name = include!.split(/[\\/]/).at(-1)!.replace(/\.csproj$/, '');
+      if (!allowed.includes(name)) violations.push(`${file}: may not reference ${name}`);
+    }
+  };
+
+  for (const directory of ['.', 'dotnet', 'dotnet/src']) {
+    if (!existsSync(join(root, directory))) continue;
+    for (const file of readdirSync(join(root, directory))) {
+      if (/\.(props|targets)$/.test(file)) check(directory === '.' ? file : `${directory}/${file}`, []);
+    }
+  }
+  const source = join(root, 'dotnet/src');
+  if (!existsSync(source)) return violations;
+  for (const entry of readdirSync(source, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const allowed = dotnetRules[entry.name];
+    if (!allowed) {
+      violations.push(`dotnet/src/${entry.name}: has no dependency rule in scripts/check-dependencies.ts`);
+      continue;
+    }
+    for (const file of readdirSync(join(source, entry.name))) {
+      if (/\.(csproj|props|targets)$/.test(file)) check(`dotnet/src/${entry.name}/${file}`, allowed);
+    }
+  }
+  return violations;
+}
+
 export function checkDependencies(root: string): string[] {
   const violations: string[] = [];
   const listed = readManifest(join(root, 'package.json')).workspaces ?? [];
@@ -122,7 +168,7 @@ export function checkDependencies(root: string): string[] {
       else violations.push(`${directory}: has no dependency rule in scripts/check-dependencies.ts`);
     }
   }
-  return violations;
+  return [...violations, ...checkDotnet(root)];
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -9,7 +9,7 @@ Docusaurus plugin writes it, and the content package reads and searches it and s
 resources. The
 content host loads it from a site or a build folder and serves it over stdio or HTTP, and builds as
 a container image. No image is published and nothing is deployed.
-In .NET there is only a test that computes the digest vectors. There is no client or .NET package yet.
+In .NET there is a contracts package, which is not published. There is no client yet.
 The contracts package and the Docusaurus plugin are on npm as 0.1.0; nothing else is published.
 
 ## Layout
@@ -23,7 +23,7 @@ The contracts package and the Docusaurus plugin are on npm as 0.1.0; nothing els
 | [`ts/packages/docusaurus-plugin`](ts/packages/docusaurus-plugin/README.md) | `@subzerodevelopment/docusaurus-plugin-mcp-content` |
 | [`hosts/content-host`](hosts/content-host/README.md) | `@subzerodevelopment/mcp-content-host` |
 | [`conformance`](conformance/README.md) | Cases run over HTTP, their TypeScript host and synthetic tools |
-| `dotnet` | The .NET digest-vector test |
+| [`dotnet/src/SubZeroDev.MCP.Contracts`](dotnet/src/SubZeroDev.MCP.Contracts/README.md) | The .NET contracts package |
 | `scripts` | Repository checks |
 
 ## Build and test
@@ -37,7 +37,7 @@ npm run check:deps
 npm test
 ```
 
-The .NET test needs the .NET 10 SDK.
+The .NET package and tests need the .NET 10 SDK.
 
 ```sh
 cd dotnet
@@ -47,7 +47,8 @@ dotnet test
 ## Dependency rules
 
 `npm run check:deps` refuses a dependency or import that a package's rule does not allow, a package
-with no rule, and an MCP SDK dependency that is not pinned to one version. The rules are in
+with no rule, and an MCP SDK dependency that is not pinned to one version. It checks the references
+of the .NET projects in `dotnet/src` the same way. The rules are in
 [`scripts/check-dependencies.ts`](scripts/check-dependencies.ts).
 
 ## Licence
