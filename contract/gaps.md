@@ -54,7 +54,6 @@ Tool names on both servers already follow the contract's rule.
 
 ## Not covered by conformance
 
-- The content tools and the [resources](spec/resources.md) have package tests and no conformance
-  cases, so a second implementation has nothing to check them against. They need cases before one is
-  trusted.
+- [Content tools](spec/content-tools.md) gives no order for `content_sources` or `content_list`, so the
+  cases check none.
 - No case can run against a server that is not built for the driver.

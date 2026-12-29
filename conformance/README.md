@@ -2,7 +2,8 @@
 
 One set of cases, run over HTTP against a server implementation. `npm test` runs them against the
 TypeScript host. `CONFORMANCE_HOST`, a JSON array holding a command and its arguments, names another.
-The cases are in [`cases.test.ts`](cases.test.ts) and [`driver.ts`](driver.ts) holds the types.
+[`cases.test.ts`](cases.test.ts) holds the cases of the server, [`content/cases.test.ts`](content/cases.test.ts)
+those of the content tools and resources, and [`driver.ts`](driver.ts) the types.
 
 ## What a host does
 
@@ -17,7 +18,11 @@ It exits when its stdin ends.
 
 `GET` on the control URL answers `{"calls": […], "audit": […]}`, both in order. A call is
 `{"tool", "arguments", "aborted"}`, noted when a handler starts. `aborted` turns `true` when the
-server cancels that call. An audit entry is the record the server gives, with at least `outcome`.
+server cancels that call. An audit entry is the record the server gives, with at least `outcome` and `tool`.
+Calls of content tools are audited and not listed in `calls`.
+
+`POST` on the control URL takes a new `content` array, replaces the sources with it and answers 200
+once the server serves them. The cases use it to make a snapshot inactive.
 
 ### The scenario
 
@@ -28,6 +33,13 @@ server cancels that call. An audit entry is the record the server gives, with at
 | `handlers` | The tool names that get a handler. Absent, every declared tool does |
 | `tokens` | `{token, audience, expiresAt, permissions}` |
 | `policy` | `show_all`: every tool is visible, and permitted to a caller who has its permission. `fail`: the policy throws |
+| `content` | The sources of the `content` provider, which the host serves with its own implementation |
+
+A `content` entry is `{sourceId, permission?, snapshot?}`. A source with a `permission` is known only
+to a caller who has it. `snapshot` is `{manifest, documents, verifiedAt, stale}`, with `manifest` and
+`documents` written as [`bundle.json`](../contract/vectors/bundle.json) writes them: the host reads it
+as a [content bundle](../contract/spec/content-bundle.md). A source without a `snapshot` is
+configured and has no verified one.
 
 A host authenticates `Authorization: Bearer <token>` when the token is listed, its `audience` is the
 endpoint's `id` and `expiresAt` is in the future. Anything else is no caller. These tokens stand in for

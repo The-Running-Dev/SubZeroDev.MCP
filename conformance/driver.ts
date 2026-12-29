@@ -1,8 +1,10 @@
 // Starts a conformance host and talks to it over HTTP. It imports no server implementation.
 
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
+import { readFileSync } from 'node:fs';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { request as httpRequest } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -21,6 +23,21 @@ export interface Scenario {
   handlers?: string[];
   tokens?: { token: string; audience: string; expiresAt: string; permissions: string[] }[];
   policy?: 'show_all' | 'fail';
+  /** The sources of the `content` provider, which the host serves with its own implementation. */
+  content?: ContentSource[];
+}
+
+export interface ContentSource {
+  sourceId: string;
+  /** Absent, every caller may know of the source. */
+  permission?: string;
+  /** A verified bundle, written as contract/vectors/bundle.json writes one. Absent, there is none. */
+  snapshot?: {
+    manifest: string;
+    documents: Record<string, string>;
+    verifiedAt: string;
+    stale: boolean;
+  };
 }
 
 export interface Events {
@@ -32,6 +49,8 @@ export interface Events {
 export interface Host {
   url: string;
   events(): Promise<Events>;
+  /** Replaces the content sources of the running host. */
+  replaceContent(content: ContentSource[]): Promise<void>;
 }
 
 export type Era = 'legacy' | 'auto';
@@ -96,6 +115,10 @@ export async function startHost(t: TestContext, scenario: Scenario): Promise<Hos
   return {
     url: first.url,
     events: async () => (await (await fetch(first.control)).json()) as Events,
+    replaceContent: async (content) => {
+      const answer = await fetch(first.control, { method: 'POST', body: JSON.stringify(content) });
+      assert.equal(answer.status, 200, await answer.text());
+    },
   };
 }
 
@@ -163,3 +186,23 @@ export function post(host: Host, body: string, { path = '/mcp', headers, signal 
 
 export const callBody = (name: string, args = '{}') =>
   `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"${name}","arguments":${args}}}`;
+
+const errorCatalogue = JSON.parse(
+  readFileSync(new URL('../contract/vectors/errors.json', import.meta.url), 'utf8'),
+) as { code: string; category: string; retryable: boolean }[];
+
+/** The code of a tool error, checked against the catalogue. */
+export async function refused(client: Client, name: string, args: Record<string, unknown> = {}) {
+  const result = await client.callTool({ name, arguments: args });
+  assert.equal(result.isError, true, name);
+  assert.equal(result.structuredContent, undefined, name);
+  assert.equal((result.content as unknown[]).length, 1, name);
+  assert.ok(!JSON.stringify(result).includes('private detail'), name);
+  const [block] = result.content as { type: string; text: string }[];
+  const { error } = JSON.parse(block!.text);
+  const listed = errorCatalogue.find((entry) => entry.code === error.code)!;
+  assert.equal(error.category, listed.category, error.code);
+  assert.equal(error.retryable, listed.retryable, error.code);
+  assert.ok(error.correlationId, error.code);
+  return error.code as string;
+}
